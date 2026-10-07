@@ -7,7 +7,7 @@ permalink: /conductor/guidance/design.html
 kind: guidance
 file: "guidance/design.md"
 source_url: /.well-known/agent-skills/conductor/guidance/design.md
-toc: [{"id": "what-design-covers", "title": "What design covers"}, {"id": "people-and-their-situation", "title": "People and their situation"}, {"id": "flows-states-and-words", "title": "Flows, states and words"}, {"id": "threads-to-the-architecture", "title": "Threads to the architecture"}, {"id": "every-operator", "title": "Every operator"}, {"id": "one-system-of-look-and-behaviour", "title": "One system of look and behaviour"}, {"id": "accessible-and-inclusive", "title": "Accessible and inclusive"}, {"id": "taste-and-evidence", "title": "Taste and evidence"}, {"id": "testing-with-people", "title": "Testing with people"}, {"id": "seeing-the-design", "title": "Seeing the design"}]
+toc: [{"id": "what-design-covers", "title": "What design covers"}, {"id": "people-and-their-situation", "title": "People and their situation"}, {"id": "flows-states-and-words", "title": "Flows, states and words"}, {"id": "information-hierarchy-and-progressive-disclosure", "title": "Information hierarchy and progressive disclosure"}, {"id": "threads-to-the-architecture", "title": "Threads to the architecture"}, {"id": "every-operator", "title": "Every operator"}, {"id": "one-system-of-look-and-behaviour", "title": "One system of look and behaviour"}, {"id": "accessible-and-inclusive", "title": "Accessible and inclusive"}, {"id": "taste-and-evidence", "title": "Taste and evidence"}, {"id": "testing-with-people", "title": "Testing with people"}, {"id": "seeing-the-design", "title": "Seeing the design"}]
 ---
 {% raw %}Load whenever the output has anything people or agents meet: screens, a command line, an API,
 notifications, a voice, a device's controls, lights and sounds, packaging, manuals, signage, a
@@ -72,6 +72,41 @@ people, or labelled stand-ins, until its target holds.
   ("That time was just taken. Here are the nearest free times.", not "Error 409: CONFLICT").
 - **For a device, the same in other materials:** the button where the thumb is; one meaning per
   light; the reset explained on the device, not only in a manual nobody keeps.
+
+## Information hierarchy and progressive disclosure {#information-hierarchy-and-progressive-disclosure}
+
+Apply this to every surface, including customer pages, administration, developer documentation,
+reports, command help, messages and handover records. Start from its audience and task, not the
+amount of implementation or evidence the builder has accumulated.
+
+- **Lead with the task, current verified state and next useful action.** A new reader can tell
+  what this is for, what is true now and what they can do next. Loading, partial, stale or unknown
+  evidence is labelled as such; an old success is not presented as a current verified result.
+- **Give the immediate decision one clear primary action.** Related actions are subordinate;
+  another sale, duplicate navigation or an unrelated promotion does not compete inside the
+  result the person came to use. Group information by that decision, not one card per feature.
+- **Keep material facts visible before commitment.** Price and its basis, duration, consent,
+  cancellation/refund limits, destructive effects, outstanding financial liabilities and any
+  condition that changes the decision are not hidden to make the page look simpler. Give their
+  importance appropriate emphasis without burying the task in repeated warnings.
+- **Disclose secondary detail progressively.** Put diagnostics, supporting calculations,
+  history and infrequent controls behind clear headings, labelled details or a linked view.
+  Keep the current result and action usable without opening them. Opening details preserves
+  context, values, focus and a route back; it does not discard the work in progress.
+- **Write for the audience of this surface.** Customer copy explains the offer and its
+  consequences. Release plans, staging configuration, internal identifiers and developer
+  procedures belong in the appropriate operator or developer surface. When a test involves no
+  real money or another material limitation, disclose that plainly where the decision is made.
+  Operator and developer pages still lead with their own task and current state, not a raw dump.
+- **Every visible block earns its default position.** Explain what decision or action it
+  supports now; remove needless repetition or move supporting detail. Minimal means the job is
+  clear and complete, not that essential evidence, consequences or recovery controls disappear.
+
+Gate: an independent reader, given the audience's goal but no click instructions, can identify
+the current state, next action and material consequences from the default view, then find and use
+the needed detail. Inspect the actual default, loading, partial, error and recovery states as
+well as open details. Record the surface, audience, version, observer and outcome in the existing
+design or acceptance record. A screenshot of one successful state does not meet this gate.
 
 ## Threads to the architecture {#threads-to-the-architecture}
 

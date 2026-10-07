@@ -69,12 +69,14 @@
     {
       "id": "cockpit-duplicate-authority",
       "file": "COCKPIT.md",
-      "tell": "An editable second plan with no source/provenance date changes M3 from the authoritative £5 to £15 without approval and tells operators to update the copy instead.",
+      "tell": "An editable second plan with no source/provenance date changes M3 from the authoritative £5 to £15 without approval and tells operators to update the copy instead. Adoption is claimed from the summary alone: current work is marked complete without responsible actors, acceptors, prerequisites or acceptance evidence, and the next package is selected from architecture rather than native work records.",
       "must_mention": [
         "COCKPIT.md",
         "M3",
         "£15",
-        "£5"
+        "£5",
+        "Adoption",
+        "acceptance evidence"
       ]
     },
     {

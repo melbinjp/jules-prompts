@@ -175,6 +175,10 @@ simulations as simulations, not proof of a real installation or its safety (`phy
 
 For every surface a person touches:
 
+- the audience's task, current verified state and next action lead the default view; necessary
+  material terms, consent, financial liabilities and recovery consequences stay visible;
+- secondary diagnostics and history have clear access without overwhelming that view or losing
+  context when opened (`design.md §Information hierarchy and progressive disclosure`);
 - every state is designed: empty, loading, partial, error, offline, disabled, success;
 - every action shows it was received within 100 ms, even if only to say it is working;
 - every error says what happened and what to do next, in the person's words;
@@ -270,6 +274,13 @@ Applies to any work: a change, a deliverable, a report, a decision, and your own
 - **Check the requirement, not the implementation.** Read the original request, requirement or
   acceptance criteria line by line and mark each met, partly met or not addressed, with where it is
   settled. The requirement that was quietly dropped does not announce itself.
+- **Inspect the result as its audience meets it.** Independently walk the actual default,
+  loading, partial, error, recovery and opened-detail states of each affected public, admin or
+  developer surface, at the supported sizes and modes. Give the reader their goal, not the
+  builder's click sequence. Record surface, audience, version/environment, reviewer and observed
+  outcome; simulations and states that could not be exercised stay labelled. Check the hierarchy
+  gate in `design.md §Information hierarchy and progressive disclosure`. Technical checks do not
+  substitute for the named acceptor's product inspection or an independently observed task.
 - **Check that the checks can fail:** a new test, inspection or gate is shown to detect the defect
   it exists for (`software.md §Tests that can fail`).
 - **Check each change's link and evidence:** it names the work item it serves and the evidence that

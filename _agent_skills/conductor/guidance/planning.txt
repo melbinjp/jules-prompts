@@ -309,6 +309,20 @@ the date. Do not edit the velocities to recover the old day.
 
 ## Work records in the project's tool
 
+- **Demonstrate adoption before claiming the project runs under this method.** Find the actual
+  native authority, preserve justified decisions and dated history, and reconcile current work,
+  unfinished obligations and relevant debt into its existing records. Name the source of active
+  state; other plans, summaries and workspace views link to it rather than carry editable copies.
+  Creating a file or pasting instructions is not adoption.
+- **Check the next package in that authority.** Another operator can find the deliverable,
+  responsible actor, acceptor, concrete acceptance, prerequisites, available resources, current
+  state and evidence or next verification action, then choose the same ready work. Link its actual
+  procedure and required gates; demonstrate that the applicable checks detect failure. Missing
+  project setup is repaired only as far as this work and its acceptance need, using existing
+  records and tools. Do not create a dashboard, scheduler or another identifier family.
+- **Record a failed application honestly.** When existing requirements were not followed, name
+  that noncompliance and repair it. Distinguish it from guidance that lacked a concrete gate;
+  improving the guidance does not retroactively verify the project or its delivery.
 - **Use the fields and links the tool already has.** For example, in an issue tracker with
   projects: a deliverable as a parent item with its work packages as sub-items; prerequisites
   as "blocked by" links; owner as the assignee; dates, estimates and state as project fields;

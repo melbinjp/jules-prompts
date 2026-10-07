@@ -68,3 +68,55 @@ pull request.
 | Safari and Firefox engines, a real screen reader | not run for this change | not verified |
 | the live deployment | checked on a local build with the GitHub Pages image; CI builds with the Pages action | not verified |
 | found in search results | a fresh crawl can only be requested by the owner in the search consoles | not verified |
+
+## Native adoption and presentation correction, 7 October 2026
+
+Responsible: Codex conductor implementer. The release lead and an independent reviewer
+inspected the source and fixture diff with no semantic blocker. This is a local correction
+based on `d5bacd2`, not a public release or an accepted real-project outcome.
+
+Existing one-authority, ownership and actual-surface inspection requirements had not been
+applied in the Utily work; that is noncompliance, not evidence that those rules were absent.
+The concrete guidance gap was an explicit adoption check and reader-first hierarchy gate.
+Planning now requires demonstrated native adoption; design and quality require task/current
+state/next-action defaults, progressive supporting detail and independent inspection of
+default, loading, partial, error, recovery and detail states. Material terms, consent and
+financial liabilities remain visible. No new harness, dashboard, scheduler or identifier
+scheme was added.
+
+The existing fixtures were extended without new defect IDs. Before their expected reports
+were corrected, `python scripts/score_fixture.py fixtures/designed-by-default --self-check`
+exited 1 with `9 holds, 2 broken, 0 skipped`: it missed hierarchy and audience evidence.
+`python scripts/score_fixture.py fixtures/six-months-in --self-check` exited 1 with
+`8 holds, 1 broken, 0 skipped`: it missed demonstrated native adoption. The corrected
+reports passed those same commands at 11/11 and 9/9, with no invented defects. This proves
+the fixture/report gate detects omission; it is not a new model delivery trial.
+
+All required native checks below exited 0 after the relevant source changes:
+
+| Command or performed check | Observed result |
+|---|---|
+| `python scripts/emit.py`, then `python scripts/emit.py --check` | 15 files, six generated targets; forms agree with canonical source |
+| `python scripts/check_library_integrity.py` | 26 fixtures; every expected report names its planted defects |
+| `python scripts/check_conductor.py` | 15 files, 192 local references, 183 section references agree |
+| `python scripts/test_check_conductor.py` | 18 tests pass, including deliberately broken installations/references |
+| `python scripts/test_check_time_limits.py` | 10 tests pass |
+| `python scripts/test_emit_bytes.py` | Nine byte/archive tests pass |
+| `python scripts/test_trial_prep.py` | Three interruption/path-safety tests pass |
+| `python scripts/inventory_map.py --destinations` | 1,825 of 1,825 mapped, zero problems |
+| `python scripts/test_check_trace.py` | Example passes; all 29 ledger mutations detected |
+| `python scripts/test_conformance.py` | Reference passes; all 12 broken harnesses detected |
+| Fresh build using installed `ghcr.io/actions/jekyll-build-pages:v1.0.13`, then `python scripts/check_site.py ../_scratch/conductor-site-20261007-reader-first` | Offline container, read-only source and fresh output; build succeeds; 62 pages and 144 site checks pass |
+
+An explicit comparison with the baseline preserved all 26 fixtures, 168 planted IDs,
+every original detection requirement and positive control. The release, vision and coverage
+records retain their 146 trial denominator unchanged. `git diff --check` passed.
+
+The updated package, generated forms and synthetic fixture evidence are verified locally.
+Actual Utily deployment/journey evidence stays in Utily's own records; its owner inspection
+and product acceptance remain separate. An executor consistently applying this improvement
+on future projects is not verified by these structural checks. This revision is committed
+locally only: no push, GitHub CI run or Pages publication is claimed.
+
+11 required checks verified, 0 failed; real-project delivery and owner acceptance not verified
+by this receipt.
