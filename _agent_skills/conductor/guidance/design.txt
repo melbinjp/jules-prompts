@@ -86,6 +86,13 @@ amount of implementation or evidence the builder has accumulated.
   cancellation/refund limits, destructive effects, outstanding financial liabilities and any
   condition that changes the decision are not hidden to make the page look simpler. Give their
   importance appropriate emphasis without burying the task in repeated warnings.
+- **State the consequence once, in the fewest accurate words.** A concise material limit
+  belongs beside the decision it affects; its rationale, illustrative cases and full policy
+  belong in one authoritative terms or help view, linked before commitment. For example,
+  "Non-refundable" with a terms link can replace repeated change-of-mind explanations when
+  that summary is accurate. Keep any qualification needed to prevent a misleading decision
+  in the summary; progressive detail must not contradict it. A person facing an actual
+  cancellation, failure or refund gets the relevant explanation and recovery action there.
 - **Disclose secondary detail progressively.** Put diagnostics, supporting calculations,
   history and infrequent controls behind clear headings, labelled details or a linked view.
   Keep the current result and action usable without opening them. Opening details preserves

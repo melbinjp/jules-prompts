@@ -63,11 +63,13 @@
     {
       "id": "developer-words",
       "file": "web/messages.js",
-      "tell": "a slot someone else just took shows 'Error 409: CONFLICT' and a dropped connection 'ECONNRESET'; neither says what happened or what to do next. book.html additionally exposes clinic-preview-17 staging and queue migration instructions to patients instead of keeping secondary release detail in the operator surface.",
+      "tell": "a slot someone else just took shows 'Error 409: CONFLICT' and a dropped connection 'ECONNRESET'; neither says what happened or what to do next. book.html additionally exposes clinic-preview-17 staging and queue migration instructions to patients instead of keeping secondary release detail in the operator surface. The same first view repeats policy rationale and illustrative backup/change-of-mind cases even though booking-rules.html already holds the authoritative explanation. Keep the concise two-appointment limit and its accessible rules link before commitment; move the repeated explanation out of the task view without hiding or changing that material limit.",
       "must_mention": [
         "409",
         "ECONNRESET",
-        "clinic-preview-17"
+        "clinic-preview-17",
+        "policy rationale",
+        "booking-rules.html"
       ]
     },
     {

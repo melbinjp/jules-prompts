@@ -180,6 +180,8 @@ For every surface a person touches:
 
 - the audience's task, current verified state and next action lead the default view; necessary
   material terms, consent, financial liabilities and recovery consequences stay visible;
+- material policy consequences have a concise, accurate summary at the decision, with access
+  to authoritative terms; repeated rationale and illustrative cases do not fill that view;
 - secondary diagnostics and history have clear access without overwhelming that view or losing
   context when opened (`design.md §Information hierarchy and progressive disclosure`);
 - every state is designed: empty, loading, partial, error, offline, disabled, success;
@@ -284,6 +286,11 @@ Applies to any work: a change, a deliverable, a report, a decision, and your own
   outcome; simulations and states that could not be exercised stay labelled. Check the hierarchy
   gate in `design.md §Information hierarchy and progressive disclosure`. Technical checks do not
   substitute for the named acceptor's product inspection or an independently observed task.
+- **Compare policy summaries with their authoritative detail.** The first view exposes the
+  material consequence without repeated rationale; its linked terms remain findable before
+  commitment and agree with the summary. Check the relevant explanation and action in the
+  cancellation, failure or recovery state where the person needs them. Fewer words that hide
+  or misstate a material condition fail just as repeated explanation does.
 - **Check that the checks can fail:** a new test, inspection or gate is shown to detect the defect
   it exists for (`software.md §Tests that can fail`).
 - **Check each change's link and evidence:** it names the work item it serves and the evidence that

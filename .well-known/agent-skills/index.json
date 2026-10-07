@@ -6,7 +6,7 @@
       "type": "archive",
       "description": "One entry point for delivering any project, software, physical, service or hybrid, from nothing, a single word, an idea, an existing build or a live product, to an accepted result, and for handing over whatever must keep running. It classifies the project, runs a control loop of established project responsibilities (objective and acceptance, deliverables and work, owners, dependencies and resources, execution within authority, verification and validation, change, handover or closure), keeps one authoritative set of work records in the project's own tool, and never counts work as done without evidence about the actual result and an accountable verifier. On a whole project it requires a vision, a plan and a minimum on every aspect the result needs. That includes the exchange when the project must earn, what a record still misses, checkpoints after use starts, and the way the result is used. It keeps those minima when the technology in hand falls short. Focused guidance loads only when the project needs it.",
       "url": "/.well-known/agent-skills/conductor.zip",
-      "digest": "sha256:8ff7b65a1f65a6a5ddfca748725a51c80c1bf0ee65700666a1ac382530f3c5a6"
+      "digest": "sha256:0170f30aabb89ada408106923d82f5f9a8eead270c030ffe82abf101a04bacf3"
     }
   ]
 }

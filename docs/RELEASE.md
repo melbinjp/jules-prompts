@@ -1,8 +1,26 @@
 # Release: the conductor as the one entry point
 
-Version 3.0.0. In this tree the conductor replaces the 26-skill library. The public site
-serves whatever GitHub Pages builds from `main`. Until this tree is that build, the live site
-is still the library.
+Version 3.0.0. The conductor replaces the 26-skill library. The public site serves
+whatever GitHub Pages builds from `main`.
+
+## Current release state, 7 October 2026
+
+Read-only repository and Pages checks confirm the published conductor baseline is
+`d5bacd2`. The development branch also remains at that remote revision. Pages
+builds from main; no hosted staging or preview deployment is configured.
+
+The local candidate extends the adoption and reader-first correction in `e6ad212`
+with concise material policy summaries, authoritative linked detail, and independent
+summary/detail checks. It extends the existing designed-by-default fixture, preserving
+26 cases, 168 planted IDs and the 146 historical trial denominator. All eleven required
+checks pass, including a fresh offline site build; independent source review accepts
+the bounded change. The receipt is in `QUALITY.md`. Its offline site is a review
+preview, not a hosted deployment. No candidate push or public release is claimed.
+
+Actual application is checked separately in Utily's native work record and staging
+journey. Before public release, review this candidate and explicitly authorise the
+publication lane; then verify the exact remote build and served package. Neither
+packaging checks nor that publication establishes autonomous delivery or owner acceptance.
 
 ## Supported scope
 

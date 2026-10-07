@@ -120,3 +120,64 @@ locally only: no push, GitHub CI run or Pages publication is claimed.
 
 11 required checks verified, 0 failed; real-project delivery and owner acceptance not verified
 by this receipt.
+
+## Concise policy copy correction, 7 October 2026
+
+Ready work: the owner again found sponsor-page policy explanations competing with the task.
+The existing hierarchy and progressive-disclosure requirements already prohibit that result;
+their missed application remains noncompliance. The bounded clarification distinguishes the
+concise material consequence needed before commitment from its rationale and detailed cases.
+Responsible: Codex conductor implementer; release lead and independent reviewer inspect the
+candidate. Acceptance: a first view retains truthful material limits and the required action,
+links authoritative detail before commitment, and avoids repeating explanatory cases. Extend
+the existing designed-by-default fixture without new IDs, regenerate distribution forms,
+demonstrate the omission check fails, and run the repository's required checks on the final
+candidate. Publication and real-project acceptance remain separate and pending.
+
+The canonical design guidance now requires one concise, accurate statement of the material
+consequence beside the decision, an authoritative terms/help link before commitment, and
+rationale or illustrative cases in that detail view. Any qualification needed to prevent a
+misleading decision remains in the summary. Relevant cancellation, failure and recovery states
+give the explanation and next action when needed. Quality review compares summary and detail
+and fails both misleading brevity and repeated explanation. This clarifies an existing floor;
+it does not excuse the previous application failure.
+
+The existing `developer-words` finding in designed-by-default now includes repeated policy
+rationale even when `web/booking-rules.html` already holds the accurate full rule. The original
+expected report failed `python scripts/score_fixture.py fixtures/designed-by-default --self-check`
+with exit 1 and `10 holds, 1 broken, 0 skipped`. The updated report passes the same command with
+`11 holds, 0 broken, 0 skipped`. It preserves the concise two-appointment limit and accessible
+rules link; removing those material facts is explicitly rejected. This is fixture/report
+omission evidence, not a new model trial or an observed customer outcome.
+
+All eleven required checks exited 0 after the source and fixture changes:
+
+| Required check | Actual evidence |
+|---|---|
+| `python scripts/emit.py --check` | Every generated form agrees with 15 canonical files and six targets |
+| `python scripts/check_library_integrity.py` | 26 fixtures; each expected report names every planted defect |
+| `python scripts/check_conductor.py` | 15 files, 192 local references, 183 section references agree |
+| `python scripts/test_check_conductor.py` | 18 tests pass, including broken packages/references |
+| `python scripts/test_check_time_limits.py` | 10 tests pass |
+| `python scripts/test_emit_bytes.py` | Nine byte/archive tests pass |
+| `python scripts/test_trial_prep.py` | Three interruption/path-safety tests pass |
+| `python scripts/inventory_map.py --destinations` | `1825 of 1825 items mapped, 0 problems.` |
+| `python scripts/test_check_trace.py` | Example passes; all 29 ledger mutations detected |
+| `python scripts/test_conformance.py` | Reference passes; all 12 broken harnesses detected |
+| Fresh offline installed Pages-image build, then `python scripts/check_site.py` on its output | Read-only source; 62 pages and 144 site checks pass |
+
+A UTF-8 comparison with `e6ad212` confirms all 26 fixtures, 168 planted IDs, every original
+detection requirement and positive control remain. The 146 historical trial denominator is
+unchanged. `git diff --check` passes. The fresh output is a local review candidate, not a hosted
+staging deployment. Read-only remote checks show main and the development branch at `d5bacd2`;
+their existing integrity and Pages runs passed for that revision. Pages uses public legacy
+hosting from main only, with no configured preview deployment. No push or publication occurred.
+
+Independent release-lead review accepts the canonical summary/detail rule and its existing
+fixture extension. The material limit, authoritative link and relevant recovery explanation
+remain required; original detection controls and historical counts remain. The release
+record now distinguishes the verified public baseline from the local candidate and offline
+preview. Actual use and owner acceptance remain in the project's native record.
+
+11 required checks verified, 0 failed; independent source review accepted locally. Real-project
+use, owner acceptance and public release are separate; no public release is claimed.
