@@ -181,3 +181,55 @@ preview. Actual use and owner acceptance remain in the project's native record.
 
 11 required checks verified, 0 failed; independent source review accepted locally. Real-project
 use, owner acceptance and public release are separate; no public release is claimed.
+
+## Production-process documentation and factual draft, 8 October 2026
+
+Commission: add every named production-process stage as a README study/build task and prepare
+a development article without personal context. Subsequent owner steering requires supported
+facts only, with false critiques removed. The native next work is recorded in `docs/VISION.md`.
+This package changes documentation; it does not implement the proposed execution system.
+
+| Acceptance item | Performed evidence |
+|---|---|
+| Complete process inventory | Both arrow inventories contain all 17 source labels once, in their original order; the README has 17 matching evidence rows. |
+| Current state and next action | The README distinguishes guidance/checks from missing whole-sequence enforcement and gives a bounded failure/resumption/independent-verification demonstration. VISION carries the next work. |
+| Facts-only development account | Dated native project, trial and operating records were read. Unsupported impossibility, probability, session-count, wasted-work and permission-bypass critiques were excluded. Primary research is used only for its supported scope. |
+| Personal context removed | Article checks find no private project labels, local paths, secrets or personal operational identifiers in prose. The public Jules project and repository references are intentional. Raw transcripts and private provenance stay outside this repository. |
+| Writing correction and publish checks | Final article and changed README section each return exit 0, no findings, from voiceproof correct and check with point/takeaway. No checker changes. |
+| Audience Mirror | Final mirror commands return exit 0, no findings and all five publish gates PASS; article grade 12.7, README section 12.3. Independent reader judgment also accepts the draft and its concrete next action. |
+| Independent factual/source review | Separate reviewers checked stage coverage, native records, dates, standards claims, privacy and current/proposed distinctions. Security acceptance was narrowed to material risks/missing required evidence; UI wording was narrowed to what browser checks missed. |
+| Local artifact integrity | UTF-8/LF, native article front matter, README local links and VISION anchor inspected; current fixture inventory remains 168, historical trial denominator 146; git diff --check passes. The blog tree remains unchanged. |
+
+At the conclusion of draft preparation, the article remained in the workspace's private draft
+records and no push or publication had occurred. The owner subsequently authorised push and
+publication on 8 October. Existing runtime/fixture behaviour was not changed, so delivery trials
+were not rerun for this documentation package.
+
+8 documentation items verified, 0 failed, 0 not verified of 8. Runtime implementation and
+real-project acceptance remain separate from the authorised documentation publication.
+
+## Documentation release and served verification, 8 October 2026
+
+The owner authorised publication. The release lead pushed the documentation-only source
+[994fda8](https://github.com/melbinjp/jules-prompts/commit/994fda836bc78a8a13cb1810525913b52ef74ad3)
+from the `d5bacd2` baseline. Only README, VISION, RELEASE and the documentation receipt changed.
+The earlier `e6ad212`/`cd9bb24` guidance candidate and its receipts remain local and separate;
+none of its guidance, generated forms or fixture changes were published by this release.
+
+The release lead supplied the following observed evidence. Local release checks are distinct
+from hosted CI and served-content verification.
+
+| Publication item | Observed evidence | Result |
+|---|---|---|
+| Scoped source release | Main received exact documentation commit `994fda836bc78a8a13cb1810525913b52ef74ad3`; the baseline package is unchanged | verified |
+| Local release gates | All eleven required checks pass on the isolated documentation-release source, including the fresh offline Pages build (62 pages, 144 checks) | verified |
+| Jules hosted documentation | [Pages run 37743548593](https://github.com/melbinjp/jules-prompts/actions/runs/37743548593) succeeded for exact `994fda8`; main and raw README retain all 17 stages and evidence rows | verified |
+| Served conductor package | Live `llms.txt`, all 15 served conductor files and archive agree with `d5bacd2`; archive SHA-256 is `3618299c7d97b2dca238126f8aa8966fc42df16207350fc1938c3c8c32694a61` | verified |
+| Article hosted build | Log commit `6acab449ecbb3ca89910338e057fd229650536ec`; build 37743572726 and Pages 37743569267 succeed, and latest Pages names that exact commit | verified |
+| Article and discovery content | [Article](https://log.wecanuseai.com/p/enforced-production-process.html), index, feed and sitemap return HTTP 200 and match the generated content after LF normalization | verified |
+| Actual article inspection | Release lead used real-browser to inspect the live opening, all 17 vertically listed stages and complete 9,233-character text; final article writing review passes with grade 12.5 | verified |
+| Hosted cross-platform integrity | [Integrity run 37743548928](https://github.com/melbinjp/jules-prompts/actions/runs/37743548928) completed successfully at exact `994fda8`; Ubuntu, Windows and the site job passed, including both conformance mutation suites | verified |
+
+8 publication items verified, 0 failed, 0 not verified of 8. The documentation and article
+are published; whole-sequence runtime enforcement, the earlier guidance candidate's release
+and real-project acceptance remain separate.
