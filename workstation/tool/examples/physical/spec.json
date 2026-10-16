@@ -1,0 +1,14 @@
+{
+  "class": "physical", "tier": "standard",
+  "goal": "A 1.2 m wall shelf in the hall, level, holding 40 kg, fixed into studs",
+  "acceptance": [
+    {"id": "level", "evidence": "measurement", "quantity": "tilt along the shelf", "unit": "mm/m",
+     "target": 0, "tolerance": 1, "reader_role": "inspector"},
+    {"id": "load", "evidence": "measurement", "quantity": "static load held for 10 minutes", "unit": "kg",
+     "target": 40, "tolerance": 0.5, "reader_role": "inspector"},
+    {"id": "photo", "evidence": "file", "required_metadata": ["taken_at", "location"]},
+    {"id": "studs", "evidence": "attestation", "role": "inspector",
+     "statement": "All four fixings are in timber studs, checked with a stud finder before loading",
+     "why_not_deterministic": "fixings are hidden once the shelf is mounted"}
+  ]
+}

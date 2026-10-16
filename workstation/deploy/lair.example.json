@@ -1,0 +1,9 @@
+{
+  "home": "/data",
+  "listen": "https://0.0.0.0:8443",
+  "tls": {"cert": "/config/tls.crt", "key": "/config/tls.key", "client_ca": "/config/client-ca.pem"},
+  "roster": {"source": "git+https://github.com/<owner>/quality-gates.git", "ref": "<pinned commit or tag>",
+             "file": "roster/roster.json", "owner_keys": ["<owner public key from lair keygen>"]},
+  "anchor": {"sinks": ["file:/anchors/lair.jsonl", "git+https://github.com/<owner>/lair-anchors.git"]},
+  "workspaces": ["service:", "git+https://github.com/<owner>/"]
+}

@@ -1,0 +1,9 @@
+{
+  "class": "software", "tier": "standard",
+  "goal": "add(a, b) returns the sum",
+  "scope": {"paths": ["app.py", "test_app.py"]},
+  "tests": ["test_app.py"],
+  "acceptance": [
+    {"id": "adds", "evidence": "command", "command": "python test_app.py"}
+  ]
+}

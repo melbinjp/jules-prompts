@@ -1,0 +1,62 @@
+# Re-derives the workstation evidence for a task branch. Trusts nothing in the pack.
+# Runs on pull_request and on merge_group (when a repository opts into the merge queue), so the gate
+# is never skipped on the code that actually merges. Untrusted values reach scripts only through env.
+name: gate-evidence
+on:
+  workflow_call:
+    inputs:
+      lair-ref: { type: string, required: true }   # quality-gates commit sha: lair code and the roster
+permissions: { contents: read, pull-requests: read }
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Task id (from the PR branch, or the PR behind a merge-group entry)
+        id: task
+        env:
+          EVENT: ${{ github.event_name }}
+          HEAD_REF: ${{ github.head_ref }}
+          BASE_REF: ${{ github.base_ref }}
+          MG_HEAD_REF: ${{ github.event.merge_group.head_ref }}
+          MG_BASE_REF: ${{ github.event.merge_group.base_ref }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = "merge_group" ]; then
+            # gh-readonly-queue/<base>/pr-<number>-<sha>
+            n="$(printf '%s' "$MG_HEAD_REF" | sed -n 's#^refs/heads/gh-readonly-queue/.*/pr-\([0-9][0-9]*\)-[0-9a-f]*$#\1#p')"
+            if [ -z "$n" ]; then echo "::error::cannot derive the PR from the merge group ref"; exit 1; fi
+            b="$(gh pr view "$n" --repo "$REPO" --json headRefName --jq .headRefName)"
+            base="${MG_BASE_REF#refs/heads/}"
+          else
+            b="$HEAD_REF"; base="$BASE_REF"
+          fi
+          case "$b" in
+            task/*) id="${b#task/}" ;;
+            *) echo "::error::branch is not task/<id>; agent work goes through lair"; exit 1 ;;
+          esac
+          if ! printf '%s' "$id" | grep -Eq '^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$'; then
+            echo "::error::task id has unexpected characters"; exit 1
+          fi
+          { echo "id=$id"; echo "base=$base"; } >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with: { repository: melbinjp/quality-gates, ref: "${{ inputs.lair-ref }}", path: .qg }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install lair's dependencies from the pinned gate commit (hash-locked; lair itself runs from source)
+        run: |
+          python -m pip install --require-hashes --only-binary ':all:' -r .qg/workstation/requirements.linux.lock
+          echo "PYTHONPATH=$GITHUB_WORKSPACE/.qg/workstation" >> "$GITHUB_ENV"
+      - name: Verify the signed chain, sign-offs and attestations (roster from the pinned commit)
+        env:
+          TASK: ${{ steps.task.outputs.id }}
+          LAIR_OWNER_KEY: ${{ vars.LAIR_OWNER_KEY }}
+        run: |
+          test -n "$LAIR_OWNER_KEY" || { echo "set the LAIR_OWNER_KEY variable (the owner's public key)"; exit 1; }
+          python -m lair verify-pack ".lair/tasks/$TASK/chain.json" --roster .qg/roster/roster.json --owner-key "$LAIR_OWNER_KEY"
+      - name: Re-run the evidence (commands, red on base, nothing changed after verify)
+        env: { TASK: "${{ steps.task.outputs.id }}", BASE: "${{ steps.task.outputs.base }}" }
+        run: python -m lair ci-verify "$TASK" "origin/$BASE" --roster .qg/roster/roster.json

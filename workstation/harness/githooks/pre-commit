@@ -1,0 +1,6 @@
+#!/bin/sh
+# Managed by the lair workstation (core.hooksPath). Runs the repo's own pre-commit too, if any.
+"{{LAIR_PYTHON_POSIX}}" -m lair hook git pre-commit || exit 1
+if [ -f .pre-commit-config.yaml ] && command -v pre-commit >/dev/null 2>&1; then
+  pre-commit run --hook-stage pre-commit || exit 1
+fi

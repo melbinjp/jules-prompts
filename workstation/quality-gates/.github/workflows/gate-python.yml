@@ -1,0 +1,97 @@
+# Reusable gate for Python projects. Expects ruff, mypy and pytest-cov available from the
+# project's dev requirements (requirements-dev.txt or the `dev` extra in pyproject.toml).
+name: gate-python
+on:
+  workflow_call:
+    inputs:
+      tier: { type: string, default: full }
+      python-version: { type: string, default: "3.12" }
+      working-directory: { type: string, default: "." }
+      coverage-floor: { type: number, default: 70 }
+      source-dir: { type: string, default: "src" }
+
+permissions:
+  contents: read
+
+jobs:
+  secrets:
+    uses: melbinjp/quality-gates/.github/workflows/gate-secrets.yml@0000000000000000000000000000000000000000
+
+  verify:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: "${{ inputs.working-directory }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ inputs.python-version }}", cache: pip }
+      - name: Install
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          if [ -f requirements-dev.txt ]; then pip install -r requirements-dev.txt;
+          elif [ -f pyproject.toml ]; then pip install -e ".[dev]";
+          else pip install -r requirements.txt ruff mypy pytest pytest-cov; fi
+      - name: Lint
+        run: ruff check . && ruff format --check .
+      - name: Typecheck
+        if: inputs.tier != 'basic'
+        env:
+          GH_SOURCE_DIR: ${{ inputs.source-dir }}
+        run: mypy ${GH_SOURCE_DIR}
+      - name: Tests with coverage
+        if: inputs.tier != 'basic'
+        env:
+          GH_TIER: ${{ inputs.tier }}
+          GH_COVERAGE_FLOOR: ${{ inputs.coverage-floor }}
+          GH_SOURCE_DIR: ${{ inputs.source-dir }}
+        run: |
+          set -euo pipefail
+          floor=0
+          if [ "${GH_TIER}" = "full" ]; then floor=${GH_COVERAGE_FLOOR}; fi
+          python -m pytest --cov=${GH_SOURCE_DIR} --cov-report=term-missing --cov-fail-under=$floor
+      # pytest exits 5 when it collected no tests; that is a failure here, not a pass.
+
+  audit:
+    if: inputs.tier != 'basic'
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: "${{ inputs.working-directory }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ inputs.python-version }}" }
+      - run: pip install pip-audit
+      - name: Dependency audit
+        run: |
+          set -euo pipefail
+          if [ -f requirements.txt ]; then pip-audit -r requirements.txt --strict; else pip-audit --strict .; fi
+
+  deadcode:
+    if: inputs.tier == 'full'
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: "${{ inputs.working-directory }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ inputs.python-version }}" }
+      - run: pip install vulture pylint
+      - name: Unused code
+        env:
+          GH_SOURCE_DIR: ${{ inputs.source-dir }}
+        run: vulture ${GH_SOURCE_DIR} --min-confidence 80
+      - name: Duplicate definitions and code
+        env:
+          GH_SOURCE_DIR: ${{ inputs.source-dir }}
+        run: pylint ${GH_SOURCE_DIR} --disable=all --enable=function-redefined,duplicate-code
+
+  codescan:
+    if: inputs.tier != 'basic'
+    uses: melbinjp/quality-gates/.github/workflows/gate-codescan.yml@0000000000000000000000000000000000000000
+    with: { language: python }
+    permissions: { contents: read, security-events: write, actions: read }
+
+  docs:
+    if: inputs.tier != 'basic'
+    uses: melbinjp/quality-gates/.github/workflows/gate-docs.yml@0000000000000000000000000000000000000000
+
+  self-check:
+    uses: melbinjp/quality-gates/.github/workflows/gate-self-check.yml@0000000000000000000000000000000000000000

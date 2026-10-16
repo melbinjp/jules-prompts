@@ -1,0 +1,7 @@
+{
+  "name": "lair (dev)",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "postCreateCommand": "python -m pip install --require-hashes --no-deps --only-binary :all: -r tool/requirements.linux.lock && python -m pip install pytest && cd tool && python -m pytest -q",
+  "containerEnv": {"LAIR_DEV": "1", "PYTHONPATH": "${containerWorkspaceFolder}/tool"},
+  "customizations": {"vscode": {"extensions": ["ms-python.python"]}}
+}

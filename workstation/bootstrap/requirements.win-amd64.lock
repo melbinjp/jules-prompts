@@ -1,0 +1,11 @@
+# Hash-locked runtime dependencies for the lair venv (Windows x64, CPython 3.11-3.13).
+# Installed with: python -m pip install --require-hashes --only-binary :all: -r requirements.win-amd64.lock
+# Hashes are the SHA-256 of the wheels on PyPI, collected 2026-10-16. Tests pass with cryptography 50.0.2.
+cryptography==50.0.2 \
+    --hash=sha256:7afa5a6602a9f29af1f3a2965f831bae7c9d5d597b7cbb716d41ab3b7d89879c
+cffi==2.1.1 \
+    --hash=sha256:42f6930c31dc7f50732c9ae793c2786c7b6b044195967bbdde40bb9be81c4cc0 \
+    --hash=sha256:f53e442b08449d42821fa4a4fba000095af9f62742a500f978a9f557ec44339a \
+    --hash=sha256:1aa5645c30469b09530c4ebca77ebf8f17618293c58f8549cb1a543a50236e7d
+pycparser==3.11 \
+    --hash=sha256:51d5a8ba2be0bbe440b99d2112604c95bbbc3c2748a64260186c541e1729cd80

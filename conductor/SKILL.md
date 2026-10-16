@@ -430,6 +430,9 @@ covers; sections refer to each other as `file §Heading`.
 | Anything people or agents see, hear or operate | `guidance/design.md` |
 | Setting or checking the bar a result must meet, including `§The floor and the means` | `guidance/quality.md` |
 | Any software in the output or in the work | `guidance/software.md` |
+| The same bar must hold across several projects or agents, standing rules are being skipped, or the owner repeats the same rules per project | `guidance/enforcement.md` |
+| Agents build several projects in parallel and their output must be trusted without watching each step, or the lair workstation is being installed | `guidance/workstation.md` |
+| An agent claims done too early, loses context, skips steps, weakens tests, drifts, loops, invents files, gives up, reviews itself, or takes on too much | `guidance/agent-failures.md` |
 | Physical products, installations, devices, or actions on the world | `guidance/physical.md` |
 | Service or creative delivery | `guidance/service.md` |
 | Anything that keeps running, incidents, backups, periodic review | `guidance/operations.md` |
@@ -437,4 +440,9 @@ covers; sections refer to each other as `file §Heading`.
 | Anything that must not leave | `guidance/confidentiality.md` |
 
 Templates: `templates/adr.md` for decisions, `templates/handover.md` for handover,
-`templates/state.md` for a shared state view when the project has no suitable one.
+`templates/state.md` for a shared state view when the project has no suitable one. For
+enforcement across projects: `templates/enforcement-gates.md`, `templates/enforcement-contract.md`,
+`templates/enforcement-template-repo.md`, `templates/enforcement-ruleset.md`,
+`templates/enforcement-rollout.md` and `templates/enforcement-kickoff.md`. For the workstation:
+`templates/workstation-spec.md`, `templates/workstation-install.md`, `templates/workstation-server.md`,
+`templates/workstation-threat-model.md` and `templates/workstation-kickoff.md`. For agent failures: `templates/agent-failures-matrix.md`.

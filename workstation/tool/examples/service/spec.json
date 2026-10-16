@@ -1,0 +1,41 @@
+{
+  "class": "service",
+  "tier": "full",
+  "goal": "A half-day AI-tools workshop for the client's team, delivered on the agreed date",
+  "acceptance": [
+    {
+      "id": "booked",
+      "evidence": "record",
+      "system": "booking system",
+      "fetch": {
+        "kind": "http",
+        "url": "https://bookings.example.com/api/bookings/{id}",
+        "expect": "\"status\":\\s*\"confirmed\""
+      },
+      "ref_patterns": {
+        "id": "^W-[0-9]{1,6}$"
+      }
+    },
+    {
+      "id": "attendance",
+      "evidence": "measurement",
+      "quantity": "attendees counted at the door",
+      "unit": "people",
+      "target": 20,
+      "tolerance": 5,
+      "independent_reading": false
+    },
+    {
+      "id": "feedback",
+      "evidence": "document",
+      "approver_role": "client"
+    },
+    {
+      "id": "delivered",
+      "evidence": "attestation",
+      "role": "client",
+      "statement": "The workshop was delivered as briefed on the agreed date",
+      "why_not_deterministic": "delivery against the brief is the client's judgement"
+    }
+  ]
+}
