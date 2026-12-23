@@ -7,7 +7,7 @@ permalink: /conductor/guidance/planning.html
 kind: guidance
 file: "guidance/planning.md"
 source_url: /.well-known/agent-skills/conductor/guidance/planning.md
-toc: [{"id": "choosing-methods-by-need", "title": "Choosing methods by need"}, {"id": "deliverables-and-work-breakdown", "title": "Deliverables and work breakdown"}, {"id": "work-packages-and-acceptance-criteria", "title": "Work packages and acceptance criteria"}, {"id": "milestones-as-usable-slices", "title": "Milestones as usable slices"}, {"id": "staged-delivery-one-thing-working-first", "title": "Staged delivery: one thing working first"}, {"id": "dependencies-and-the-schedule", "title": "Dependencies and the schedule"}, {"id": "critical-path-and-resources", "title": "Critical path and resources"}, {"id": "flow-boards-and-kanban", "title": "Flow: boards and Kanban"}, {"id": "responsibilities", "title": "Responsibilities"}, {"id": "risks-assumptions-issues-and-dependencies", "title": "Risks, assumptions, issues and dependencies"}, {"id": "change-control", "title": "Change control"}, {"id": "rolling-wave-planning-and-exploration", "title": "Rolling-wave planning and exploration"}, {"id": "adaptive-scope-and-selective-human-participation", "title": "Adaptive scope and selective human participation"}, {"id": "resources-and-their-sources", "title": "Resources and their sources"}, {"id": "estimates-and-arithmetic", "title": "Estimates and arithmetic"}, {"id": "time-limits", "title": "Time limits"}, {"id": "work-records-in-the-project-s-tool", "title": "Work records in the project's tool"}]
+toc: [{"id": "section-index", "title": "Section index"}, {"id": "choosing-methods-by-need", "title": "Choosing methods by need"}, {"id": "deliverables-and-work-breakdown", "title": "Deliverables and work breakdown"}, {"id": "work-packages-and-acceptance-criteria", "title": "Work packages and acceptance criteria"}, {"id": "milestones-as-usable-slices", "title": "Milestones as usable slices"}, {"id": "staged-delivery-one-thing-working-first", "title": "Staged delivery: one thing working first"}, {"id": "dependencies-and-the-schedule", "title": "Dependencies and the schedule"}, {"id": "critical-path-and-resources", "title": "Critical path and resources"}, {"id": "flow-boards-and-kanban", "title": "Flow: boards and Kanban"}, {"id": "responsibilities", "title": "Responsibilities"}, {"id": "risks-assumptions-issues-and-dependencies", "title": "Risks, assumptions, issues and dependencies"}, {"id": "change-control", "title": "Change control"}, {"id": "rolling-wave-planning-and-exploration", "title": "Rolling-wave planning and exploration"}, {"id": "adaptive-scope-and-selective-human-participation", "title": "Adaptive scope and selective human participation"}, {"id": "resources-and-their-sources", "title": "Resources and their sources"}, {"id": "estimates-and-arithmetic", "title": "Estimates and arithmetic"}, {"id": "time-limits", "title": "Time limits"}, {"id": "work-records-in-the-project-s-tool", "title": "Work records in the project's tool"}]
 ---
 {% raw %}Every project has work to choose and records to keep, so read at least §Choosing methods by need
 and §Work records in the project's tool on every project. Read the rest when there are
@@ -15,6 +15,15 @@ dependencies, dates, shared resources, risks, or changes to agreed scope. These 
 the APM body of knowledge describe them); what follows is enough to apply them without either.
 They are chosen by need, not all at once, and none of them is a separate document for its own
 sake.
+
+## Section index {#section-index}
+
+Read only the sections your current project scale needs:
+
+- Core planning: `§Choosing methods by need`, `§Deliverables and work breakdown`, `§Work packages and acceptance criteria`, `§Work records in the project's tool`
+- Staged delivery and adaptation: `§Milestones as usable slices`, `§Staged delivery: one thing working first`, `§Rolling-wave planning and exploration`, `§Adaptive scope and selective human participation`
+- Schedules, flow and control: `§Dependencies and the schedule`, `§Critical path and resources`, `§Flow: boards and Kanban`, `§Responsibilities`, `§Risks, assumptions, issues and dependencies`, `§Change control`
+- Resources and limits: `§Resources and their sources`, `§Estimates and arithmetic`, `§Time limits`
 
 ## Choosing methods by need {#choosing-methods-by-need}
 

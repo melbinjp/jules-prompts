@@ -1,9 +1,17 @@
 # Product: what it is for, and reaching the people it is for
 
-Load for every project. It covers the objective and how it is measured, what it takes to make
-the idea happen, the areas the product needs, the journeys that must never fail, translating
-requests, releasing to people, and hearing back. Design detail is in `design.md`; choices are
-in `decisions.md`; planning the work is in `planning.md`.
+Load for every project. It covers the objective and how it is measured, pressure-testing the idea
+before building, what it takes to make it happen, the areas the product needs, the journeys that
+must never fail, translating requests, releasing to people, and hearing back. Design detail is in
+`design.md`; choices are in `decisions.md`; planning the work is in `planning.md`.
+
+## Section index
+
+Read only the sections your current step needs:
+
+- Starting and framing: `§Intake: what only the owner knows`, `§Starting from nothing or a single word`, `§Pressure-testing the idea before building`, `§What it takes`
+- Direction and scope: `§Objective, outcomes and measures`, `§The vision, the plan and the business`, `§Areas and owners`, `§Journeys and threads`, `§Requests, however they are worded`
+- Oversight and launch: `§What the record still misses`, `§Checkpoints after the work has started`, `§How the result is used`, `§Alternative routes`, `§Releasing to people`, `§Hearing back`
 
 ## Intake: what only the owner knows
 
@@ -33,7 +41,41 @@ workshop"):
    own experience stated as such.
 4. **Choose one with the owner, with evidence** (`decisions.md`): the criteria come from what
    the owner brings and wants, written before candidates are scored.
-5. **Continue as for an idea**, from §What it takes.
+5. **Continue as for an idea**, from §Pressure-testing the idea before building and §What it takes.
+
+## Pressure-testing the idea before building
+
+Before writing code, ordering parts or committing build time to a new idea, product or major
+feature, hold a short, direct working conversation with the owner so weak assumptions surface
+before time and money are spent. Skip this on clear, bounded bug fixes, routine maintenance or
+work whose problem and acceptance are already established with evidence.
+
+- **Pause building during this conversation:** do not write code, draft full specifications or
+  assemble mockups until the problem and direction are clear.
+- **Ask one concrete question at a time:** keep the exchange conversational and focused rather
+  than dumping a long questionnaire. Skip anything the owner already stated or that you can
+  verify directly from existing files or sources.
+- **Push gently past vague answers:** when an answer says "everyone", "faster" or "better", ask
+  for a real person, a real situation or a checkable number before moving on.
+
+Settle five practical questions:
+
+1. **Who specifically needs this right now?** Name a real person, team or situation, not a broad
+   category.
+2. **What happens today without it, and what does it cost them?** Time spent, money lost,
+   mistakes made or workarounds they already put up with.
+3. **What is the smallest real version we can put in front of them first?** One working slice that
+   proves whether the idea genuinely solves the problem before building the rest around it.
+4. **What would show our main assumption is wrong?** Name the observation, test or reaction that
+   would make you change direction instead of pushing ahead.
+5. **Does the approach hold up past the first week?** Check whether an existing tool already
+   handles most of the job (`decisions.md §Proven tools first`), whether the owner can sustain
+   the running cost and upkeep, and what changes if usage grows or shifts.
+
+Close the conversation with a short one-page problem and direction note in the project's existing
+records: who it helps, the current pain, the smallest first slice, the key assumptions to test
+first, and what stays out of scope for now. Confirm that note with the owner before building
+starts.
 
 ## What it takes
 

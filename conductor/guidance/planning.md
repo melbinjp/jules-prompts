@@ -7,6 +7,15 @@ the APM body of knowledge describe them); what follows is enough to apply them w
 They are chosen by need, not all at once, and none of them is a separate document for its own
 sake.
 
+## Section index
+
+Read only the sections your current project scale needs:
+
+- Core planning: `§Choosing methods by need`, `§Deliverables and work breakdown`, `§Work packages and acceptance criteria`, `§Work records in the project's tool`
+- Staged delivery and adaptation: `§Milestones as usable slices`, `§Staged delivery: one thing working first`, `§Rolling-wave planning and exploration`, `§Adaptive scope and selective human participation`
+- Schedules, flow and control: `§Dependencies and the schedule`, `§Critical path and resources`, `§Flow: boards and Kanban`, `§Responsibilities`, `§Risks, assumptions, issues and dependencies`, `§Change control`
+- Resources and limits: `§Resources and their sources`, `§Estimates and arithmetic`, `§Time limits`
+
 ## Choosing methods by need
 
 | Mechanism | What it supplies | Use it when |

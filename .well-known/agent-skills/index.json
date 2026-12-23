@@ -4,9 +4,9 @@
     {
       "name": "conductor",
       "type": "archive",
-      "description": "One entry point for delivering any project, software, physical, service or hybrid, from nothing, a single word, an idea, an existing build or a live product, to an accepted result, and for handing over whatever must keep running. It classifies the project, runs a control loop of established project responsibilities (objective and acceptance, deliverables and work, owners, dependencies and resources, execution within authority, verification and validation, change, handover or closure), keeps one authoritative set of work records in the project's own tool, and never counts work as done without evidence about the actual result and an accountable verifier. On a whole project it requires a vision, a plan and a minimum on every aspect the result needs. That includes the exchange when the project must earn, what a record still misses, checkpoints after use starts, and the way the result is used. It keeps those minima when the technology in hand falls short. Focused guidance loads only when the project needs it.",
+      "description": "One progressive entry point for delivering any project (software, physical, service, or hybrid) from idea or existing build to accepted handover, with evidence and accountable verification.",
       "url": "/.well-known/agent-skills/conductor.zip",
-      "digest": "sha256:bd6d03f4761c04edfb5a9503bb39154f80ad0b5b4dfdc042f8719ba8fcd71e8d"
+      "digest": "sha256:08f086f8e8a6edd3b04ec89f167567452f98789c40b9d49939e5c31d63ba70a7"
     }
   ]
 }

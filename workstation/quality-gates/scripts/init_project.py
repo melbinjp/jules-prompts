@@ -22,6 +22,8 @@ VALID_STACKS = ("python", "ts", "rust")
 VALID_TIERS = ("basic", "standard", "full")
 TIER_RANK: dict[str, int] = {"basic": 0, "standard": 1, "full": 2}
 DEFAULT_COVERAGE_FLOOR = 70
+ADOPT_AGENTS_BEGIN = "<!-- quality-gates:adopt:begin -->"
+ADOPT_AGENTS_END = "<!-- quality-gates:adopt:end -->"
 
 ACTION_CHECKOUT_SHA = "11bd71901bbe5b1630ceea73d27597364c9af683"  # v4.2.2
 ACTION_SETUP_PYTHON_SHA = "a26af69be951a213d495a4c3e4e4022e16d87065"  # v5.6.0
@@ -94,6 +96,7 @@ def render_gate_tier_json(
     isolated: bool,
     verify_sha256: str,
     ui: bool = False,
+    ci_workflow: str | None = None,
 ) -> str:
     """Build the initial .gate-tier.json document."""
     payload: dict[str, object] = {
@@ -117,6 +120,8 @@ def render_gate_tier_json(
     if ui:
         payload["ui"] = True
         payload["design_system"] = "m3-dtcg"
+    if ci_workflow and ci_workflow != ".github/workflows/ci.yml":
+        payload["ci_workflow"] = ci_workflow
     return json.dumps(payload, indent=2) + "\n"
 
 
@@ -3609,6 +3614,204 @@ def cmd_init(args: argparse.Namespace) -> int:
     return 0
 
 
+def detect_stack(target_dir: Path) -> str:
+    """Detect the primary stack of an existing repository from manifests or files."""
+    manifest_hits: list[str] = []
+    if (target_dir / "Cargo.toml").is_file():
+        manifest_hits.append("rust")
+    if (target_dir / "package.json").is_file() or (target_dir / "tsconfig.json").is_file():
+        manifest_hits.append("ts")
+    if any(
+        (target_dir / name).is_file()
+        for name in ("pyproject.toml", "requirements.txt", "setup.py", "setup.cfg")
+    ):
+        manifest_hits.append("python")
+
+    if len(manifest_hits) == 1:
+        return manifest_hits[0]
+    if len(manifest_hits) > 1:
+        joined = ", ".join(manifest_hits)
+        raise ValueError(
+            f"Multiple stacks detected ({joined}); pass --stack explicitly."
+        )
+
+    ext_hits: set[str] = set()
+    scan_dirs = [target_dir]
+    src_dir = target_dir / "src"
+    if src_dir.is_dir():
+        scan_dirs.append(src_dir)
+    for folder in scan_dirs:
+        for child in folder.iterdir():
+            if not child.is_file():
+                continue
+            suffix = child.suffix.lower()
+            if suffix == ".rs":
+                ext_hits.add("rust")
+            elif suffix in {".ts", ".tsx", ".js", ".mjs", ".cjs"}:
+                ext_hits.add("ts")
+            elif suffix == ".py":
+                ext_hits.add("python")
+
+    if len(ext_hits) == 1:
+        return next(iter(ext_hits))
+    if len(ext_hits) > 1:
+        joined = ", ".join(sorted(ext_hits))
+        raise ValueError(
+            f"Multiple stacks detected from source files ({joined}); pass --stack explicitly."
+        )
+    raise ValueError("Could not detect project stack; pass --stack {python,ts,rust}.")
+
+
+def render_adopt_agents_block() -> str:
+    """Build the fenced quality-gate contract appended to an existing AGENTS.md."""
+    return (
+        f"{ADOPT_AGENTS_BEGIN}\n"
+        "## Quality Gates\n"
+        "- Read `ACCEPTANCE.md` and `.gate-tier.json` before making changes.\n"
+        "- Run `python3 scripts/verify.py` (or `python scripts/verify.py`) and confirm exit code `0`.\n"
+        "- Never bypass hooks, silence failures, weaken gates, or commit secrets or private host paths.\n"
+        "- Refresh live primary standards when network and confidentiality allow, and run independent\n"
+        "  blind architecture and adversarial red-team review on security, data, or release changes.\n"
+        f"{ADOPT_AGENTS_END}\n"
+    )
+
+
+def merge_adopt_agents_md(target_dir: Path, force: bool) -> None:
+    """Create AGENTS.md or update/append the fenced quality-gate block without wiping rules."""
+    agents_path = target_dir / "AGENTS.md"
+    if not agents_path.exists():
+        write_utf8_lf(agents_path, render_agents_md())
+        return
+    existing = agents_path.read_text(encoding="utf-8", errors="replace")
+    block = render_adopt_agents_block()
+    pattern = re.compile(
+        re.escape(ADOPT_AGENTS_BEGIN) + r".*?" + re.escape(ADOPT_AGENTS_END) + r"\n?",
+        re.S,
+    )
+    if pattern.search(existing):
+        updated = pattern.sub(lambda _m: block, existing, count=1)
+        if updated != existing or force:
+            write_utf8_lf(agents_path, updated)
+        else:
+            print("SKIP (in step): AGENTS.md")
+        return
+    if "scripts/verify.py" in existing and not force:
+        print("SKIP (exists): AGENTS.md (already references scripts/verify.py)")
+        return
+    sep = "\n" if existing.endswith("\n") else "\n\n"
+    write_utf8_lf(agents_path, existing + sep + block)
+
+
+def cmd_adopt(args: argparse.Namespace) -> int:
+    """Adopt quality gates non-destructively in an already-existing repository."""
+    target_dir: Path = args.target_dir
+    tier: str = args.tier
+    isolated: bool = args.isolated
+    ui: bool = args.ui
+    no_git: bool = args.no_git
+    force: bool = args.force
+
+    if not target_dir.is_dir():
+        print(f"FAIL: Target directory does not exist: {target_dir}")
+        return 1
+
+    gate_file = target_dir / ".gate-tier.json"
+    if gate_file.exists() and not force:
+        print(
+            f"FAIL: {gate_file} already exists; use 'upgrade-tier' or pass --force."
+        )
+        return 1
+
+    verify_path = target_dir / "scripts" / "verify.py"
+    if verify_path.exists() and not force:
+        print(
+            f"FAIL: {verify_path} already exists; inspect it and pass --force "
+            "to replace with the managed gate runner."
+        )
+        return 1
+
+    stack: str
+    if args.stack:
+        stack = str(args.stack)
+    else:
+        try:
+            stack = detect_stack(target_dir)
+        except ValueError as exc:
+            print(f"FAIL: {exc}")
+            return 1
+
+    managed_files: list[tuple[str, str]] = [
+        ("scripts/verify.py", render_verify_py(tier)),
+        (".github/CODEOWNERS", render_codeowners(stack, ui=ui)),
+        (".github/BRANCH_PROTECTION.md", render_branch_protection_md()),
+        ("ACCEPTANCE.md", render_acceptance_md(ui=ui)),
+    ]
+    if ui:
+        tokens_json = render_design_tokens_json()
+        managed_files.extend(
+            [
+                ("design/tokens.json", tokens_json),
+                ("design/tokens.css", render_design_tokens_css(tokens_json)),
+            ]
+        )
+    if isolated:
+        managed_files.append((".private-project", "isolated=true\n"))
+
+    for rel_path, content in managed_files:
+        write_managed_file(target_dir, rel_path, content, force=force)
+
+    # Preserve an unrelated pre-existing ci.yml by installing a companion workflow.
+    default_ci_rel = ".github/workflows/ci.yml"
+    default_ci_path = target_dir / default_ci_rel
+    ci_rel = default_ci_rel
+    if default_ci_path.is_file():
+        ci_existing = default_ci_path.read_text(encoding="utf-8", errors="replace")
+        if "GATE_TIER:" not in ci_existing:
+            ci_rel = ".github/workflows/quality-gates.yml"
+            print(
+                "NOTE: Existing .github/workflows/ci.yml preserved; "
+                f"writing managed gate workflow to {ci_rel}."
+            )
+    write_managed_file(
+        target_dir,
+        ci_rel,
+        render_ci_yml(stack, tier),
+        force=force,
+    )
+
+    gitignore_path = target_dir / ".gitignore"
+    if not gitignore_path.exists() or force:
+        write_utf8_lf(gitignore_path, render_gitignore())
+    else:
+        gi_text = gitignore_path.read_text(encoding="utf-8", errors="replace")
+        has_env_ignore = any(
+            line.strip() in {".env", ".env*", "/.env", "*.env"}
+            for line in gi_text.splitlines()
+        )
+        if not has_env_ignore:
+            print("WARN: Existing .gitignore does not ignore .env; add '.env' and '.env.*'.")
+        print("SKIP (exists): .gitignore")
+
+    merge_adopt_agents_md(target_dir, force=force)
+
+    verify_sha256 = hashlib.sha256(verify_path.read_bytes()).hexdigest()
+    write_utf8_lf(
+        gate_file,
+        render_gate_tier_json(
+            stack, tier, isolated, verify_sha256, ui=ui, ci_workflow=ci_rel
+        ),
+    )
+
+    if not no_git:
+        rc = setup_git_and_hook(target_dir, force=force)
+        if rc != 0:
+            return rc
+
+    print(f"OK: Adopted {stack} quality gate at tier {tier} in {target_dir}")
+    print("NEXT: Run 'python scripts/verify.py --allow-missing-tools' to measure baseline gaps.")
+    return 0
+
+
 def load_tier_state(gate_file: Path) -> dict[str, object]:
     """Load and validate an existing .gate-tier.json file."""
     if not gate_file.is_file():
@@ -3758,16 +3961,37 @@ def cmd_upgrade_tier(args: argparse.Namespace) -> int:
     reason_clean = str(args.reason).strip()
 
     gate_file = target_dir / ".gate-tier.json"
-    ci_file = target_dir / ".github" / "workflows" / "ci.yml"
     verify_file = target_dir / "scripts" / "verify.py"
 
-    for required in (gate_file, ci_file, verify_file):
+    for required in (gate_file, verify_file):
         if not required.is_file():
             print(f"FAIL: Missing required file for upgrade-tier: {required}")
             return 1
 
     try:
         state = load_tier_state(gate_file)
+    except (OSError, ValueError) as exc:
+        print(f"FAIL: {exc}")
+        return 1
+
+    ci_rel_obj = state.get("ci_workflow")
+    ci_rel = (
+        ci_rel_obj
+        if isinstance(ci_rel_obj, str) and ci_rel_obj.strip()
+        else ".github/workflows/ci.yml"
+    )
+    workflows_root = (target_dir / ".github" / "workflows").resolve()
+    ci_file = (target_dir / ci_rel).resolve()
+    try:
+        ci_file.relative_to(workflows_root)
+    except ValueError:
+        print(f"FAIL: Invalid ci_workflow path outside .github/workflows/: {ci_rel}")
+        return 1
+    if not ci_file.is_file():
+        print(f"FAIL: Missing required file for upgrade-tier: {ci_file}")
+        return 1
+
+    try:
         ci_text = ci_file.read_text(encoding="utf-8")
         verify_text = verify_file.read_text(encoding="utf-8")
     except (OSError, ValueError) as exc:
@@ -3932,6 +4156,44 @@ def build_parser() -> argparse.ArgumentParser:
         help="Reason for the tier change.",
     )
 
+    adopt_parser = subparsers.add_parser(
+        "adopt",
+        help="Adopt quality gates non-destructively in an existing repository.",
+    )
+    adopt_parser.add_argument("target_dir", type=Path, help="Existing project directory.")
+    adopt_parser.add_argument(
+        "--stack",
+        choices=VALID_STACKS,
+        default=None,
+        help="Project language stack (auto-detected when omitted).",
+    )
+    adopt_parser.add_argument(
+        "--tier",
+        choices=VALID_TIERS,
+        default="basic",
+        help="Initial adopted quality gate tier (default: basic).",
+    )
+    adopt_parser.add_argument(
+        "--isolated",
+        action="store_true",
+        help="Mark project as isolated (.private-project).",
+    )
+    adopt_parser.add_argument(
+        "--ui",
+        action="store_true",
+        help="Add W3C DTCG v2025.10 Material Design 3 tokens and WCAG 2.2 CSS/contrast gates.",
+    )
+    adopt_parser.add_argument(
+        "--no-git",
+        action="store_true",
+        help="Skip git and pre-commit hook setup.",
+    )
+    adopt_parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Overwrite managed gate files that already exist.",
+    )
+
     return parser
 
 
@@ -3941,6 +4203,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.command == "init":
         return cmd_init(args)
+    if args.command == "adopt":
+        return cmd_adopt(args)
     if args.command == "upgrade-tier":
         return cmd_upgrade_tier(args)
     parser.print_help()

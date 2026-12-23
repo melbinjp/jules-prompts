@@ -1,6 +1,6 @@
 # Jules Prompts
 
-> The conductor: one entry point for delivering any project, software, physical, service or hybrid, from nothing, a single word, an idea, an existing build or a live product, to an accepted result, and for handing over whatever must keep running. It classifies the project, runs a control loop of established project responsibilities (objective and acceptance, deliverables and work, owners, dependencies and resources, execution within authority, verification and validation, change, handover or closure), keeps one authoritative set of work records in the project's own tool, and never counts work as done without evidence about the actual result and an accountable verifier. On a whole project it requires a vision, a plan and a minimum on every aspect the result needs. That includes the exchange when the project must earn, what a record still misses, checkpoints after use starts, and the way the result is used. It keeps those minima when the technology in hand falls short. Focused guidance loads only when the project needs it.
+> The conductor: one progressive entry point for delivering any project (software, physical, service, or hybrid) from idea or existing build to accepted handover, with evidence and accountable verification.
 
 To use it as an agent:
 
@@ -9,17 +9,17 @@ To use it as an agent:
 3. End every report with its counts: verified, failed, not verified and not applicable.
 
 The whole folder as one archive (zip, SKILL.md at its root): https://jules-prompts.wecanuseai.com/.well-known/agent-skills/conductor.zip
-SHA-256 of that archive: sha256:bd6d03f4761c04edfb5a9503bb39154f80ad0b5b4dfdc042f8719ba8fcd71e8d
+SHA-256 of that archive: sha256:08f086f8e8a6edd3b04ec89f167567452f98789c40b9d49939e5c31d63ba70a7
 Discovery index (Agent Skills 0.2.0): https://jules-prompts.wecanuseai.com/.well-known/agent-skills/index.json
-SHA-256 of SKILL.md: sha256:f8b898ce4221a0307c99991c050fd58a4bfce084a3efff47dd94735326ff22aa
+SHA-256 of SKILL.md: sha256:ddc6eb0e82eaee01657743d0960670a8b2df3486df874a9f64434bef11d837e1
 
 ## The conductor
 
-- [Conductor: deliver any project, with evidence](https://jules-prompts.wecanuseai.com/.well-known/agent-skills/conductor/SKILL.md): One entry point for delivering any project, software, physical, service or hybrid, from nothing, a single word, an idea, an existing build or a live product, to an accepted result, and for handing over whatever must keep running. It classifies the project, runs a control loop of established project responsibilities (objective and acceptance, deliverables and work, owners, dependencies and resources, execution within authority, verification and validation, change, handover or closure), keeps one authoritative set of work records in the project's own tool, and never counts work as done without evidence about the actual result and an accountable verifier. On a whole project it requires a vision, a plan and a minimum on every aspect the result needs. That includes the exchange when the project must earn, what a record still misses, checkpoints after use starts, and the way the result is used. It keeps those minima when the technology in hand falls short. Focused guidance loads only when the project needs it.
+- [Conductor: deliver any project, with evidence](https://jules-prompts.wecanuseai.com/.well-known/agent-skills/conductor/SKILL.md): One progressive entry point for delivering any project (software, physical, service, or hybrid) from idea or existing build to accepted handover, with evidence and accountable verification.
 
 ## Guidance
 
-- [Product: what it is for, and reaching the people it is for](https://jules-prompts.wecanuseai.com/.well-known/agent-skills/conductor/guidance/product.md): Load for every project. It covers the objective and how it is measured, what it takes to make the idea happen, the areas the product needs, the journeys that must never fail, translating requests, releasing to people, and hearing back.
+- [Product: what it is for, and reaching the people it is for](https://jules-prompts.wecanuseai.com/.well-known/agent-skills/conductor/guidance/product.md): Load for every project. It covers the objective and how it is measured, pressure-testing the idea before building, what it takes to make it happen, the areas the product needs, the journeys that must never fail, translating requests, releasing to people, and hearing back.
 - [Planning: deliverables, work, dependencies, schedule and resources](https://jules-prompts.wecanuseai.com/.well-known/agent-skills/conductor/guidance/planning.md): Every project has work to choose and records to keep, so read at least §Choosing methods by need and §Work records in the project's tool on every project. Read the rest when there are dependencies, dates, shared resources, risks, or changes to agreed scope.
 - [Decisions: choosing with evidence, and recording it](https://jules-prompts.wecanuseai.com/.well-known/agent-skills/conductor/guidance/decisions.md): Load for any choice that matters: a platform, supplier, part, provider, library, venue, design, route or tool; any decision that would be costly to reverse; and whenever a recorded decision's reopening condition fires. Decisions are recorded as ADRs.
 - [Design: what people and agents see, hear and operate](https://jules-prompts.wecanuseai.com/.well-known/agent-skills/conductor/guidance/design.md): Load whenever the output has anything people or agents meet: screens, a command line, an API, notifications, a voice, a device's controls, lights and sounds, packaging, manuals, signage, a venue's flow.

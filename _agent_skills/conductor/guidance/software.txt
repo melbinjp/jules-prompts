@@ -12,6 +12,15 @@ are green while checking nothing, setup that reports success while broken. For e
 here, evidence means the command, its exit code and its summary line, verbatim, and the review is
 by someone other than the author (`quality.md §Reviewing work`).
 
+## Section index
+
+Read only the sections your current task needs:
+
+- Delivery and strategy: `§Delivery: review, CI, deploy, rollback`, `§Proven tools first`, `§Staged delivery: Stage 1 to Stage 3`, `§Complete changes, nothing detached`
+- Setup, tests and pipelines: `§Setup that runs from cold`, `§Tests that do not need services`, `§Tests that can fail`, `§Pipelines that can fail`, `§Automations that report their own failure`
+- Architecture and bug work: `§Architecture from what runs`, `§Scoping a vague issue`, `§Fixing a bug, failing test first`, `§Error paths`, `§Data migrations`, `§Dependencies`
+- Review, security and docs: `§Reviewing an agent's change`, `§Security of agent-written code`, `§Standards to apply`, `§Documentation that matches the code`, `§Translations`
+
 ## Delivery: review, CI, deploy, rollback
 
 - **Every change is proposed for review** (a pull request, or the project's equivalent) that

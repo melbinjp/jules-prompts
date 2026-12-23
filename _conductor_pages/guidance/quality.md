@@ -7,7 +7,7 @@ permalink: /conductor/guidance/quality.html
 kind: guidance
 file: "guidance/quality.md"
 source_url: /.well-known/agent-skills/conductor/guidance/quality.md
-toc: [{"id": "write-the-bar-first", "title": "Write the bar first"}, {"id": "the-floor-and-the-means", "title": "The floor and the means"}, {"id": "walk-every-area", "title": "Walk every area"}, {"id": "fix-in-order-of-cost-to-the-person", "title": "Fix in order of cost to the person"}, {"id": "scope-by-the-job", "title": "Scope by the job"}, {"id": "every-platform-and-environment-for-real", "title": "Every platform and environment, for real"}, {"id": "failures-caused-on-purpose", "title": "Failures caused on purpose"}, {"id": "craft-standard", "title": "Craft standard"}, {"id": "budgets-as-checks", "title": "Budgets as checks"}, {"id": "complexity-budget", "title": "Complexity budget"}, {"id": "operable", "title": "Operable"}, {"id": "challenging-recommendations-and-existing-methods", "title": "Challenging recommendations and existing methods"}, {"id": "working-under-uncertainty-and-selective-escalation", "title": "Working under uncertainty and selective escalation"}, {"id": "reviewing-work", "title": "Reviewing work"}]
+toc: [{"id": "section-index", "title": "Section index"}, {"id": "write-the-bar-first", "title": "Write the bar first"}, {"id": "the-floor-and-the-means", "title": "The floor and the means"}, {"id": "walk-every-area", "title": "Walk every area"}, {"id": "fix-in-order-of-cost-to-the-person", "title": "Fix in order of cost to the person"}, {"id": "scope-by-the-job", "title": "Scope by the job"}, {"id": "every-platform-and-environment-for-real", "title": "Every platform and environment, for real"}, {"id": "failures-caused-on-purpose", "title": "Failures caused on purpose"}, {"id": "craft-standard", "title": "Craft standard"}, {"id": "budgets-as-checks", "title": "Budgets as checks"}, {"id": "complexity-budget", "title": "Complexity budget"}, {"id": "operable", "title": "Operable"}, {"id": "challenging-recommendations-and-existing-methods", "title": "Challenging recommendations and existing methods"}, {"id": "working-under-uncertainty-and-selective-escalation", "title": "Working under uncertainty and selective escalation"}, {"id": "reviewing-work", "title": "Reviewing work"}]
 ---
 {% raw %}Load when setting or checking what "good enough to hand over" means, for any kind of output:
 software, a physical product or installation, a service, an event, a document. It also holds the
@@ -17,6 +17,14 @@ Asked to make something "production-grade", an agent reaches for the visible sig
 container, a coverage badge, docstrings, a runbook. They are cheap to add and none of them is the
 thing. A project can have all of them and still lose a person's work when the tab closes, fail on
 the phone half its users carry, and greet a mistake with "Something went wrong."
+
+## Section index {#section-index}
+
+Read only the sections your current check needs:
+
+- Setting the bar: `§Write the bar first`, `§The floor and the means`, `§Walk every area`, `§Fix in order of cost to the person`, `§Scope by the job`
+- Testing reality: `§Every platform and environment, for real`, `§Failures caused on purpose`, `§Craft standard`, `§Budgets as checks`, `§Complexity budget`, `§Operable`
+- Review and judgment: `§Challenging recommendations and existing methods`, `§Working under uncertainty and selective escalation`, `§Reviewing work`
 
 ## Write the bar first {#write-the-bar-first}
 

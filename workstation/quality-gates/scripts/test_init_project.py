@@ -1670,4 +1670,99 @@ def test_ts_rust_safety_guards_and_upgrade_enable_ui(tmp_path: Path) -> None:
     assert "suppression missing 'justify: <reason>'" in v_rs_bad.stdout
 
 
+def test_adopt_existing_repo_non_destructive_and_upgradeable(tmp_path: Path) -> None:
+    """Verify adopt auto-detects stack, preserves existing code/CI/AGENTS, and upgrades."""
+    env = build_python_tool_env(with_git_identity=True, strip_ci=True)
+    repo = tmp_path / "legacy_app"
+    repo.mkdir()
+    write_lf(repo / "requirements.txt", "requests==2.32.3\n")
+    write_lf(repo / "app.py", '"""Legacy entry."""\n\n\ndef greet(name: str) -> str:\n    return f"hi {name}"\n')
+    write_lf(repo / "AGENTS.md", "# Existing Rules\n\nKeep the legacy billing module frozen.\n")
+    write_lf(repo / ".gitignore", "*.pyc\n")
+    write_lf(
+        repo / ".github" / "workflows" / "ci.yml",
+        "name: Legacy CI\non: [push]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo ok\n",
+    )
+
+    res = run_init_cli("adopt", str(repo), "--isolated", "--no-git", env=env)
+    assert res.returncode == 0, res.stdout + res.stderr
+    assert "WARN: Existing .gitignore does not ignore .env" in res.stdout
+    assert "quality-gates.yml" in res.stdout
+
+    # Starter stubs must NOT be created in an existing repo; legacy ci.yml stays untouched.
+    assert not (repo / "pyproject.toml").exists()
+    assert not (repo / "src").exists()
+    assert not (repo / "tests" / "test_smoke.py").exists()
+    assert "Legacy CI" in (repo / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+    assert (repo / ".github" / "workflows" / "quality-gates.yml").is_file()
+
+    # Managed gate files and private marker are created cleanly.
+    gate = read_gate_json(repo)
+    assert gate["stack"] == "python"
+    assert gate["tier"] == "basic"
+    assert gate["isolated"] is True
+    assert gate["ci_workflow"] == ".github/workflows/quality-gates.yml"
+    assert (repo / "scripts" / "verify.py").is_file()
+    assert (repo / ".private-project").is_file()
+    assert (repo / "ACCEPTANCE.md").is_file()
+
+    # Existing AGENTS.md rules are preserved alongside the fenced gate block.
+    agents_text = (repo / "AGENTS.md").read_text(encoding="utf-8")
+    assert "Keep the legacy billing module frozen." in agents_text
+    assert "<!-- quality-gates:adopt:begin -->" in agents_text
+    assert "blind architecture and adversarial red-team review" in agents_text
+
+    # Existing code and verify script pass at adopted basic tier.
+    v_basic = run_verify_script(repo, "--allow-missing-tools", env=env)
+    assert v_basic.returncode == 0, v_basic.stdout + v_basic.stderr
+
+    # Re-running adopt without --force refuses safely and points to upgrade-tier.
+    res_again = run_init_cli("adopt", str(repo), "--no-git", env=env)
+    assert res_again.returncode != 0
+    assert "upgrade-tier" in res_again.stdout
+
+    # adopt --force updates managed files WITHOUT wiping existing AGENTS.md rules.
+    res_force = run_init_cli("adopt", str(repo), "--force", "--no-git", env=env)
+    assert res_force.returncode == 0, res_force.stdout + res_force.stderr
+    assert "Keep the legacy billing module frozen." in (repo / "AGENTS.md").read_text(encoding="utf-8")
+
+    # upgrade-tier works seamlessly on an adopted repo with companion quality-gates.yml.
+    up = run_init_cli("upgrade-tier", str(repo), "--tier", "standard", env=env)
+    assert up.returncode == 0, up.stdout + up.stderr
+    assert read_gate_json(repo)["tier"] == "standard"
+
+
+def test_adopt_refuses_foreign_verify_py_without_force(tmp_path: Path) -> None:
+    """Verify adopt does not silently hash an unrelated pre-existing scripts/verify.py."""
+    env = build_python_tool_env(with_git_identity=True, strip_ci=True)
+    repo = tmp_path / "foreign_verify"
+    repo.mkdir()
+    write_lf(repo / "requirements.txt", "pytest\n")
+    write_lf(repo / "scripts" / "verify.py", "print('unrelated custom script')\n")
+
+    fail_res = run_init_cli("adopt", str(repo), "--no-git", env=env)
+    assert fail_res.returncode != 0
+    assert "verify.py already exists" in fail_res.stdout
+    assert not (repo / ".gate-tier.json").exists()
+
+
+def test_adopt_rejects_ambiguous_hybrid_stack_without_explicit_flag(tmp_path: Path) -> None:
+    """Verify adopt refuses to guess when multiple stack manifests exist."""
+    env = build_python_tool_env(with_git_identity=True, strip_ci=True)
+    hybrid = tmp_path / "hybrid_repo"
+    hybrid.mkdir()
+    write_lf(hybrid / "package.json", '{"name": "hybrid"}\n')
+    write_lf(hybrid / "Cargo.toml", '[package]\nname = "hybrid"\nversion = "0.1.0"\n')
+
+    fail_res = run_init_cli("adopt", str(hybrid), "--no-git", env=env)
+    assert fail_res.returncode != 0
+    assert "Multiple stacks detected" in fail_res.stdout
+
+    ok_res = run_init_cli("adopt", str(hybrid), "--stack", "rust", "--no-git", env=env)
+    assert ok_res.returncode == 0, ok_res.stdout + ok_res.stderr
+    assert read_gate_json(hybrid)["stack"] == "rust"
+    assert not (hybrid / "src" / "lib.rs").exists()
+
+
+
 

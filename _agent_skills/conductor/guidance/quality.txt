@@ -15,6 +15,14 @@ container, a coverage badge, docstrings, a runbook. They are cheap to add and no
 thing. A project can have all of them and still lose a person's work when the tab closes, fail on
 the phone half its users carry, and greet a mistake with "Something went wrong."
 
+## Section index
+
+Read only the sections your current check needs:
+
+- Setting the bar: `§Write the bar first`, `§The floor and the means`, `§Walk every area`, `§Fix in order of cost to the person`, `§Scope by the job`
+- Testing reality: `§Every platform and environment, for real`, `§Failures caused on purpose`, `§Craft standard`, `§Budgets as checks`, `§Complexity budget`, `§Operable`
+- Review and judgment: `§Challenging recommendations and existing methods`, `§Working under uncertainty and selective escalation`, `§Reviewing work`
+
 ## Write the bar first
 
 Production quality is a property of what a person experiences on their worst day, on a real device

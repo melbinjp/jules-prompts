@@ -7,13 +7,22 @@ permalink: /conductor/guidance/software.html
 kind: guidance
 file: "guidance/software.md"
 source_url: /.well-known/agent-skills/conductor/guidance/software.md
-toc: [{"id": "delivery-review-ci-deploy-rollback", "title": "Delivery: review, CI, deploy, rollback"}, {"id": "proven-tools-first", "title": "Proven tools first"}, {"id": "staged-delivery-stage-1-to-stage-3", "title": "Staged delivery: Stage 1 to Stage 3"}, {"id": "setup-that-runs-from-cold", "title": "Setup that runs from cold"}, {"id": "tests-that-do-not-need-services", "title": "Tests that do not need services"}, {"id": "tests-that-can-fail", "title": "Tests that can fail"}, {"id": "pipelines-that-can-fail", "title": "Pipelines that can fail"}, {"id": "automations-that-report-their-own-failure", "title": "Automations that report their own failure"}, {"id": "architecture-from-what-runs", "title": "Architecture from what runs"}, {"id": "scoping-a-vague-issue", "title": "Scoping a vague issue"}, {"id": "fixing-a-bug-failing-test-first", "title": "Fixing a bug, failing test first"}, {"id": "complete-changes-nothing-detached", "title": "Complete changes, nothing detached"}, {"id": "reviewing-an-agent-s-change", "title": "Reviewing an agent's change"}, {"id": "security-of-agent-written-code", "title": "Security of agent-written code"}, {"id": "standards-to-apply", "title": "Standards to apply"}, {"id": "error-paths", "title": "Error paths"}, {"id": "data-migrations", "title": "Data migrations"}, {"id": "dependencies", "title": "Dependencies"}, {"id": "documentation-that-matches-the-code", "title": "Documentation that matches the code"}, {"id": "translations", "title": "Translations"}]
+toc: [{"id": "section-index", "title": "Section index"}, {"id": "delivery-review-ci-deploy-rollback", "title": "Delivery: review, CI, deploy, rollback"}, {"id": "proven-tools-first", "title": "Proven tools first"}, {"id": "staged-delivery-stage-1-to-stage-3", "title": "Staged delivery: Stage 1 to Stage 3"}, {"id": "setup-that-runs-from-cold", "title": "Setup that runs from cold"}, {"id": "tests-that-do-not-need-services", "title": "Tests that do not need services"}, {"id": "tests-that-can-fail", "title": "Tests that can fail"}, {"id": "pipelines-that-can-fail", "title": "Pipelines that can fail"}, {"id": "automations-that-report-their-own-failure", "title": "Automations that report their own failure"}, {"id": "architecture-from-what-runs", "title": "Architecture from what runs"}, {"id": "scoping-a-vague-issue", "title": "Scoping a vague issue"}, {"id": "fixing-a-bug-failing-test-first", "title": "Fixing a bug, failing test first"}, {"id": "complete-changes-nothing-detached", "title": "Complete changes, nothing detached"}, {"id": "reviewing-an-agent-s-change", "title": "Reviewing an agent's change"}, {"id": "security-of-agent-written-code", "title": "Security of agent-written code"}, {"id": "standards-to-apply", "title": "Standards to apply"}, {"id": "error-paths", "title": "Error paths"}, {"id": "data-migrations", "title": "Data migrations"}, {"id": "dependencies", "title": "Dependencies"}, {"id": "documentation-that-matches-the-code", "title": "Documentation that matches the code"}, {"id": "translations", "title": "Translations"}]
 ---
 {% raw %}Load when the output or the work includes software. Most sections are about the ways agents
 specifically fail: work that reads as finished and is not, tests that cannot fail, pipelines that
 are green while checking nothing, setup that reports success while broken. For every procedure
 here, evidence means the command, its exit code and its summary line, verbatim, and the review is
 by someone other than the author (`quality.md §Reviewing work`).
+
+## Section index {#section-index}
+
+Read only the sections your current task needs:
+
+- Delivery and strategy: `§Delivery: review, CI, deploy, rollback`, `§Proven tools first`, `§Staged delivery: Stage 1 to Stage 3`, `§Complete changes, nothing detached`
+- Setup, tests and pipelines: `§Setup that runs from cold`, `§Tests that do not need services`, `§Tests that can fail`, `§Pipelines that can fail`, `§Automations that report their own failure`
+- Architecture and bug work: `§Architecture from what runs`, `§Scoping a vague issue`, `§Fixing a bug, failing test first`, `§Error paths`, `§Data migrations`, `§Dependencies`
+- Review, security and docs: `§Reviewing an agent's change`, `§Security of agent-written code`, `§Standards to apply`, `§Documentation that matches the code`, `§Translations`
 
 ## Delivery: review, CI, deploy, rollback {#delivery-review-ci-deploy-rollback}
 
