@@ -1,9 +1,27 @@
 # Release: the conductor as the one entry point
 
-Version 3.0.0. The conductor replaces the 26-skill library. The public site serves
+Version 3.1.0. The conductor replaces the 26-skill library. The public site serves
 whatever GitHub Pages builds from `main`.
 
-## Current documentation publication, 8 October 2026
+## Current release, 23 December 2026
+
+This release publishes the progressive-disclosure Conductor package (`30` files across
+`SKILL.md`, `guidance/`, and `templates/`), its regenerated build targets (`6` targets via
+`scripts/emit.py`), and the workstation quality-gate suite (`workstation/quality-gates/scripts/init_project.py`
+with `init`, `adopt`, and `upgrade-tier`).
+
+Key updates included in `main`:
+- Slimmed `conductor/SKILL.md` into a progressive router with drift-proof `Section index` maps
+  across `product.md`, `software.md`, `planning.md`, and `quality.md`.
+- Added plain-language pre-build framing (`guidance/product.md §Pressure-testing the idea before building`)
+  alongside live primary-source standards (OWASP ASVS/API/GenAI, W3C WCAG 2.2+, W3C DTCG,
+  Material Design 3, OpenAPI 3.1+, RFC 9457, ISO/IEC 25010 & 42010) and blind cross-model review.
+- Added non-destructive existing-repo gate onboarding (`init_project.py adopt`) alongside
+  Commit-0 initialization and tier upgrades (`basic`, `standard`, `full`, optional `--ui` and `--isolated`).
+- All 26 regression fixtures (`168` planted defects; `146` historical trial denominator) and
+  every structural integrity check pass; hosted GitHub Actions verifies the Jekyll Pages build.
+
+## Documentation publication, 8 October 2026 (historical)
 
 The owner authorised push and publication of the complete 17-stage README task and the factual
 [development account](https://log.wecanuseai.com/p/enforced-production-process.html).

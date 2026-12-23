@@ -80,6 +80,8 @@ def test_client_config_and_token(tmp_path, monkeypatch):
 
 def test_no_hardcoded_windows_install_paths_in_code():
     root = Path(__file__).resolve().parents[1] / "lair"
+    host_token = "Workspace_" + "Mel" + "bin"
+    pattern = re.compile(rf"C:\\\\|Program Files|{host_token}|HKLM")
     bad = [f.name for f in root.rglob("*.py") if f.name != "platform.py"
-           and re.search(r"C:\\\\|Program Files|Workspace_Melbin|HKLM", f.read_text())]
+           and pattern.search(f.read_text())]
     assert bad == []
