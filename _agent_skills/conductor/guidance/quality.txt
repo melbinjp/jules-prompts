@@ -15,6 +15,14 @@ container, a coverage badge, docstrings, a runbook. They are cheap to add and no
 thing. A project can have all of them and still lose a person's work when the tab closes, fail on
 the phone half its users carry, and greet a mistake with "Something went wrong."
 
+## Section index
+
+Read only the sections your current check needs:
+
+- Setting the bar: `§Write the bar first`, `§The floor and the means`, `§Walk every area`, `§Fix in order of cost to the person`, `§Scope by the job`
+- Testing reality: `§Every platform and environment, for real`, `§Failures caused on purpose`, `§Craft standard`, `§Budgets as checks`, `§Complexity budget`, `§Operable`
+- Review and judgment: `§Challenging recommendations and existing methods`, `§Working under uncertainty and selective escalation`, `§Reviewing work`
+
 ## Write the bar first
 
 Production quality is a property of what a person experiences on their worst day, on a real device
@@ -80,6 +88,13 @@ costs; and the bad days already reported (issues, crash reports, complaints, ret
 For every area below, add rows to the bar, or write one line on why it does not apply, so a
 reader can tell a considered omission from a forgotten one. The method everywhere: make the
 failure or the attack happen, then look.
+
+Refresh each area's standard from live primary sources when network access and confidentiality
+allow (`software.md §Standards to apply`). Do this before you verify security, reliability,
+performance, accessibility, privacy, operations, or tool choices. Record the source URL and
+check date; if offline or restricted, mark live currency `not verified`. Do not reuse stale
+checklists from older builds. Test brutal, project-specific adversarial failure paths for this
+system, not generic boilerplate.
 
 - **Security:** `software.md §Standards to apply` (and physical access, `physical.md §Access to
   devices`).
@@ -175,13 +190,22 @@ simulations as simulations, not proof of a real installation or its safety (`phy
 
 For every surface a person touches:
 
-- every state is designed: empty, loading, partial, error, offline, disabled, success;
-- every action shows it was received within 100 ms, even if only to say it is working;
+- the audience's task, current verified state and next action lead the default view; necessary
+  material terms, consent, financial liabilities and recovery consequences stay visible;
+- material policy consequences have a concise, accurate summary at the decision, with access
+  to authoritative terms; repeated rationale and illustrative cases do not fill that view;
+- secondary diagnostics and history have clear access without overwhelming that view or losing
+  context when opened (`design.md §Information hierarchy and progressive disclosure`);
+- every state is designed: empty, loading, partial, error, offline, slow, disabled, success, and
+  first-time;
+- every action acknowledges visually within 100 ms, and interactive pages meet Core Web Vitals
+  (`LCP <= 2.5s`, `INP <= 200ms`, `CLS <= 0.1`);
 - every error says what happened and what to do next, in the person's words;
 - it works at the smallest size the bar names (320 CSS px wide for the web) with no sideways
-  scrolling, touch targets of at least 44 px, and text that reflows at 200% zoom;
-- it is fully usable by keyboard with a visible focus, labelled for screen readers, and meets WCAG
-  2.2 AA contrast;
+  scrolling, touch targets meet the `24x24` CSS px WCAG AA floor (`44x44` CSS px target on primary
+  touch controls), and text reflows at 200% zoom;
+- it is fully usable by keyboard with a visible focus that sticky bars never obscure, labelled for
+  screen readers, and meets WCAG 2.2 AA (or newer live official edition) contrast;
 - one set of spacing, type and colour values everywhere, in light and dark where the platform has
   both, with motion that respects reduced motion;
 - nothing jumps, shifts or reflows after it has appeared.
@@ -255,6 +279,23 @@ into its own objective or permanently accept a workaround that defeats agreed qu
 When a written minimum is unmet because the current means cannot reach it, §The floor and the means
 applies: raise the means or leave the gap open.
 
+## Working under uncertainty and selective escalation
+
+Do not block Stage 1 work to eliminate every open question before building. Separate committed
+requirements, working hypotheses, and delegated freedom inside deterministic boundaries
+(`planning.md §Adaptive scope and selective human participation`).
+
+- **Keep committed requirements strict.** Safety floors, legal duties, data integrity, and
+  explicitly accepted outcomes remain mandatory even under uncertainty.
+- **Test working hypotheses early.** Treat reversible guesses as hypotheses with a named
+  check or observation that confirms or falsifies them. Update the plan when evidence fails
+  a hypothesis.
+- **Use selective human participation by default.** Ask a person only for material ambiguity
+  that changes committed outcomes, or missing authority. Ask them also for irreversible external
+  or financial actions, or exhausted recovery. Never ask trivial questions for ceremony.
+- **Record delegated choices.** Log choices made inside delegated freedom with their reason
+  and reversal path. An independent review can then check them without stalling execution.
+
 ## Reviewing work
 
 Applies to any work: a change, a deliverable, a report, a decision, and your own.
@@ -263,13 +304,27 @@ Applies to any work: a change, a deliverable, a report, a decision, and your own
   treating them as ready; review the original acceptance and alternatives as well as the output.
 
 - **Review is by someone other than the author:** a person, or an agent in a fresh context given
-  the work and its claims, never the context that produced it.
+  the work, its declared invariants, and its claims, never the context that produced it. For
+  security, invariant, architecture, or pre-release reviews, use a **different model family or
+  provider** when available so shared model blind spots do not approve each other.
 - **Every claim the work makes about itself is checked or marked unchecked.** A description, a
   status report or a handover note is a set of claims; check each against the actual result, by
   running, inspecting, measuring or asking the acceptor. Reading is not reviewing.
 - **Check the requirement, not the implementation.** Read the original request, requirement or
   acceptance criteria line by line and mark each met, partly met or not addressed, with where it is
   settled. The requirement that was quietly dropped does not announce itself.
+- **Inspect the result as its audience meets it.** Independently walk the actual default,
+  loading, partial, error, recovery and opened-detail states of each affected public, admin or
+  developer surface, at the supported sizes and modes. Give the reader their goal, not the
+  builder's click sequence. Record surface, audience, version/environment, reviewer and observed
+  outcome; simulations and states that could not be exercised stay labelled. Check the hierarchy
+  gate in `design.md §Information hierarchy and progressive disclosure`. Technical checks do not
+  substitute for the named acceptor's product inspection or an independently observed task.
+- **Compare policy summaries with their authoritative detail.** The first view exposes the
+  material consequence without repeated rationale; its linked terms remain findable before
+  commitment and agree with the summary. Check the relevant explanation and action in the
+  cancellation, failure or recovery state where the person needs them. Fewer words that hide
+  or misstate a material condition fail just as repeated explanation does.
 - **Check that the checks can fail:** a new test, inspection or gate is shown to detect the defect
   it exists for (`software.md §Tests that can fail`).
 - **Check each change's link and evidence:** it names the work item it serves and the evidence that

@@ -1,0 +1,23 @@
+# The lair service on any container host (a cloud VM, a home server, a CI service container).
+#   cp deploy/lair.example.json deploy/config/lair.json   # set owner key, roster source and ref
+#   put tls.crt / tls.key (and client-ca.pem for mTLS) in deploy/config/
+#   docker compose -f deploy/docker-compose.yml up -d
+#   docker compose -f deploy/docker-compose.yml exec lair python -m lair token issue --name agent-1 --role agent --config /config/lair.json
+services:
+  lair:
+    build: { context: .., dockerfile: deploy/Dockerfile, args: { WITH_GIT: "1" } }
+    image: lair:latest
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: [/tmp]
+    ports: ["8443:8443"]
+    volumes:
+      - lair-data:/data
+      - ./config:/config:ro
+      # optional: a replicated anchor sink, e.g. an object-store mount, as file:/anchors/lair.jsonl
+      - lair-anchors:/anchors
+volumes:
+  lair-data: {}
+  lair-anchors: {}

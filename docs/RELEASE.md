@@ -1,20 +1,60 @@
 # Release: the conductor as the one entry point
 
-Version 3.0.0. The conductor replaces the 26-skill library. GitHub Pages serves `main`.
-The published conductor baseline was verified at `d5bacd2` before this documentation release.
+Version 3.1.0. The conductor replaces the 26-skill library. The public site serves
+whatever GitHub Pages builds from `main`.
 
-## Documentation release, 8 October 2026
+## Current release, 23 December 2026
 
-The owner authorised publication of the production-process documentation and its factual
-article. This documentation release adds the README's complete 17-stage inventory, proposed
-evidence requirements and bounded next build task. The native work remains in `docs/VISION.md`;
-`QUALITY.md` records review and checks.
+This release publishes the progressive-disclosure Conductor package (`30` files across
+`SKILL.md`, `guidance/`, and `templates/`), its regenerated build targets (`6` targets via
+`scripts/emit.py`), and the workstation quality-gate suite (`workstation/quality-gates/scripts/init_project.py`
+with `init`, `adopt`, and `upgrade-tier`).
 
-The conductor package in this release is unchanged from `d5bacd2`. The earlier adoption and
-concise-policy candidate (`e6ad212`, `cd9bb24`) remains separate on the development branch and
-is not part of this Pages release. No new execution engine or whole-sequence enforcement is
-released. Publishing these requirements does not establish real-project acceptance or
-unattended delivery.
+Key updates included in `main`:
+- Slimmed `conductor/SKILL.md` into a progressive router with drift-proof `Section index` maps
+  across `product.md`, `software.md`, `planning.md`, and `quality.md`.
+- Added plain-language pre-build framing (`guidance/product.md §Pressure-testing the idea before building`)
+  alongside live primary-source standards (OWASP ASVS/API/GenAI, W3C WCAG 2.2+, W3C DTCG,
+  Material Design 3, OpenAPI 3.1+, RFC 9457, ISO/IEC 25010 & 42010) and blind cross-model review.
+- Added non-destructive existing-repo gate onboarding (`init_project.py adopt`) alongside
+  Commit-0 initialization and tier upgrades (`basic`, `standard`, `full`, optional `--ui` and `--isolated`).
+- All 26 regression fixtures (`168` planted defects; `146` historical trial denominator) and
+  every structural integrity check pass; hosted GitHub Actions verifies the Jekyll Pages build.
+
+## Documentation publication, 8 October 2026 (historical)
+
+The owner authorised push and publication of the complete 17-stage README task and the factual
+[development account](https://log.wecanuseai.com/p/enforced-production-process.html).
+Documentation-only main commit [994fda8](https://github.com/melbinjp/jules-prompts/commit/994fda836bc78a8a13cb1810525913b52ef74ad3)
+was built successfully by [Pages run 37743548593](https://github.com/melbinjp/jules-prompts/actions/runs/37743548593).
+The exact raw README retains every stage and evidence row. The article's exact log commit
+`6acab449ecbb3ca89910338e057fd229650536ec` was built and published; its page and discovery
+content were served and visually inspected. The dated receipt is in `QUALITY.md`.
+
+The conductor package remains byte-identical to `d5bacd2`: live `llms.txt`, all 15 served files
+and the archive agree with that baseline. This release changes documentation only. The local
+adoption and concise-policy candidate (`e6ad212`, `cd9bb24`) is excluded and remains unpublished.
+Whole-sequence enforcement and real-project acceptance are still open. Hosted Ubuntu,
+Windows and site checks passed in [integrity run 37743548928](https://github.com/melbinjp/jules-prompts/actions/runs/37743548928).
+
+## Baseline and local candidate, 7 October 2026
+
+Read-only repository and Pages checks confirm the published conductor baseline is
+`d5bacd2`. The development branch also remains at that remote revision. Pages
+builds from main; no hosted staging or preview deployment is configured.
+
+The local candidate extends the adoption and reader-first correction in `e6ad212`
+with concise material policy summaries, authoritative linked detail, and independent
+summary/detail checks. It extends the existing designed-by-default fixture, preserving
+26 cases, 168 planted IDs and the 146 historical trial denominator. All eleven required
+checks pass, including a fresh offline site build; independent source review accepts
+the bounded change. The receipt is in `QUALITY.md`. Its offline site is a review
+preview, not a hosted deployment. No candidate push or public release is claimed.
+
+Actual application is checked separately in Utily's native work record and staging
+journey. Before public release, review this candidate and explicitly authorise the
+publication lane; then verify the exact remote build and served package. Neither
+packaging checks nor that publication establishes autonomous delivery or owner acceptance.
 
 ## Supported scope
 

@@ -1,0 +1,49 @@
+# Reusable gate for static sites (plain HTML/CSS/JS, GitHub Pages). No build step assumed.
+name: gate-static
+on:
+  workflow_call:
+    inputs:
+      tier: { type: string, default: standard }
+      site-dir: { type: string, default: "." }
+
+permissions:
+  contents: read
+
+jobs:
+  secrets:
+    uses: melbinjp/quality-gates/.github/workflows/gate-secrets.yml@0000000000000000000000000000000000000000
+
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - name: Lint JS
+        env:
+          GH_SITE_DIR: ${{ inputs.site-dir }}
+        run: npx --yes eslint@9 "${GH_SITE_DIR}" --no-warn-ignored
+        # Requires the repository's eslint.config.js (from the template) with no-dupe-class-members.
+      - name: Validate HTML
+        if: inputs.tier != 'basic'
+        env:
+          GH_SITE_DIR: ${{ inputs.site-dir }}
+        run: npx --yes html-validate@8 "${GH_SITE_DIR}/**/*.html"
+      - name: Broken local links and assets
+        if: inputs.tier != 'basic'
+        env:
+          GH_SITE_DIR: ${{ inputs.site-dir }}
+        run: npx --yes linkinator@6 "${GH_SITE_DIR}" --recurse --skip "^https?://"
+
+  codescan:
+    if: inputs.tier != 'basic'
+    uses: melbinjp/quality-gates/.github/workflows/gate-codescan.yml@0000000000000000000000000000000000000000
+    with: { language: javascript-typescript }
+    permissions: { contents: read, security-events: write, actions: read }
+
+  docs:
+    if: inputs.tier != 'basic'
+    uses: melbinjp/quality-gates/.github/workflows/gate-docs.yml@0000000000000000000000000000000000000000
+
+  self-check:
+    uses: melbinjp/quality-gates/.github/workflows/gate-self-check.yml@0000000000000000000000000000000000000000

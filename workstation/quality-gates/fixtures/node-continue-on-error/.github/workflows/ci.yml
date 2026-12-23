@@ -1,0 +1,5 @@
+jobs:
+  t:
+    steps:
+      - run: npm test
+        continue-on-error: true

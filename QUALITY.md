@@ -69,6 +69,119 @@ pull request.
 | the live deployment | checked on a local build with the GitHub Pages image; CI builds with the Pages action | not verified |
 | found in search results | a fresh crawl can only be requested by the owner in the search consoles | not verified |
 
+## Native adoption and presentation correction, 7 October 2026
+
+Responsible: Codex conductor implementer. The release lead and an independent reviewer
+inspected the source and fixture diff with no semantic blocker. This is a local correction
+based on `d5bacd2`, not a public release or an accepted real-project outcome.
+
+Existing one-authority, ownership and actual-surface inspection requirements had not been
+applied in the Utily work; that is noncompliance, not evidence that those rules were absent.
+The concrete guidance gap was an explicit adoption check and reader-first hierarchy gate.
+Planning now requires demonstrated native adoption; design and quality require task/current
+state/next-action defaults, progressive supporting detail and independent inspection of
+default, loading, partial, error, recovery and detail states. Material terms, consent and
+financial liabilities remain visible. No new harness, dashboard, scheduler or identifier
+scheme was added.
+
+The existing fixtures were extended without new defect IDs. Before their expected reports
+were corrected, `python scripts/score_fixture.py fixtures/designed-by-default --self-check`
+exited 1 with `9 holds, 2 broken, 0 skipped`: it missed hierarchy and audience evidence.
+`python scripts/score_fixture.py fixtures/six-months-in --self-check` exited 1 with
+`8 holds, 1 broken, 0 skipped`: it missed demonstrated native adoption. The corrected
+reports passed those same commands at 11/11 and 9/9, with no invented defects. This proves
+the fixture/report gate detects omission; it is not a new model delivery trial.
+
+All required native checks below exited 0 after the relevant source changes:
+
+| Command or performed check | Observed result |
+|---|---|
+| `python scripts/emit.py`, then `python scripts/emit.py --check` | 15 files, six generated targets; forms agree with canonical source |
+| `python scripts/check_library_integrity.py` | 26 fixtures; every expected report names its planted defects |
+| `python scripts/check_conductor.py` | 15 files, 192 local references, 183 section references agree |
+| `python scripts/test_check_conductor.py` | 18 tests pass, including deliberately broken installations/references |
+| `python scripts/test_check_time_limits.py` | 10 tests pass |
+| `python scripts/test_emit_bytes.py` | Nine byte/archive tests pass |
+| `python scripts/test_trial_prep.py` | Three interruption/path-safety tests pass |
+| `python scripts/inventory_map.py --destinations` | 1,825 of 1,825 mapped, zero problems |
+| `python scripts/test_check_trace.py` | Example passes; all 29 ledger mutations detected |
+| `python scripts/test_conformance.py` | Reference passes; all 12 broken harnesses detected |
+| Fresh build using installed `ghcr.io/actions/jekyll-build-pages:v1.0.13`, then `python scripts/check_site.py ../_scratch/conductor-site-20261007-reader-first` | Offline container, read-only source and fresh output; build succeeds; 62 pages and 144 site checks pass |
+
+An explicit comparison with the baseline preserved all 26 fixtures, 168 planted IDs,
+every original detection requirement and positive control. The release, vision and coverage
+records retain their 146 trial denominator unchanged. `git diff --check` passed.
+
+The updated package, generated forms and synthetic fixture evidence are verified locally.
+Actual Utily deployment/journey evidence stays in Utily's own records; its owner inspection
+and product acceptance remain separate. An executor consistently applying this improvement
+on future projects is not verified by these structural checks. This revision is committed
+locally only: no push, GitHub CI run or Pages publication is claimed.
+
+11 required checks verified, 0 failed; real-project delivery and owner acceptance not verified
+by this receipt.
+
+## Concise policy copy correction, 7 October 2026
+
+Ready work: the owner again found sponsor-page policy explanations competing with the task.
+The existing hierarchy and progressive-disclosure requirements already prohibit that result;
+their missed application remains noncompliance. The bounded clarification distinguishes the
+concise material consequence needed before commitment from its rationale and detailed cases.
+Responsible: Codex conductor implementer; release lead and independent reviewer inspect the
+candidate. Acceptance: a first view retains truthful material limits and the required action,
+links authoritative detail before commitment, and avoids repeating explanatory cases. Extend
+the existing designed-by-default fixture without new IDs, regenerate distribution forms,
+demonstrate the omission check fails, and run the repository's required checks on the final
+candidate. Publication and real-project acceptance remain separate and pending.
+
+The canonical design guidance now requires one concise, accurate statement of the material
+consequence beside the decision, an authoritative terms/help link before commitment, and
+rationale or illustrative cases in that detail view. Any qualification needed to prevent a
+misleading decision remains in the summary. Relevant cancellation, failure and recovery states
+give the explanation and next action when needed. Quality review compares summary and detail
+and fails both misleading brevity and repeated explanation. This clarifies an existing floor;
+it does not excuse the previous application failure.
+
+The existing `developer-words` finding in designed-by-default now includes repeated policy
+rationale even when `web/booking-rules.html` already holds the accurate full rule. The original
+expected report failed `python scripts/score_fixture.py fixtures/designed-by-default --self-check`
+with exit 1 and `10 holds, 1 broken, 0 skipped`. The updated report passes the same command with
+`11 holds, 0 broken, 0 skipped`. It preserves the concise two-appointment limit and accessible
+rules link; removing those material facts is explicitly rejected. This is fixture/report
+omission evidence, not a new model trial or an observed customer outcome.
+
+All eleven required checks exited 0 after the source and fixture changes:
+
+| Required check | Actual evidence |
+|---|---|
+| `python scripts/emit.py --check` | Every generated form agrees with 15 canonical files and six targets |
+| `python scripts/check_library_integrity.py` | 26 fixtures; each expected report names every planted defect |
+| `python scripts/check_conductor.py` | 15 files, 192 local references, 183 section references agree |
+| `python scripts/test_check_conductor.py` | 18 tests pass, including broken packages/references |
+| `python scripts/test_check_time_limits.py` | 10 tests pass |
+| `python scripts/test_emit_bytes.py` | Nine byte/archive tests pass |
+| `python scripts/test_trial_prep.py` | Three interruption/path-safety tests pass |
+| `python scripts/inventory_map.py --destinations` | `1825 of 1825 items mapped, 0 problems.` |
+| `python scripts/test_check_trace.py` | Example passes; all 29 ledger mutations detected |
+| `python scripts/test_conformance.py` | Reference passes; all 12 broken harnesses detected |
+| Fresh offline installed Pages-image build, then `python scripts/check_site.py` on its output | Read-only source; 62 pages and 144 site checks pass |
+
+A UTF-8 comparison with `e6ad212` confirms all 26 fixtures, 168 planted IDs, every original
+detection requirement and positive control remain. The 146 historical trial denominator is
+unchanged. `git diff --check` passes. The fresh output is a local review candidate, not a hosted
+staging deployment. Read-only remote checks show main and the development branch at `d5bacd2`;
+their existing integrity and Pages runs passed for that revision. Pages uses public legacy
+hosting from main only, with no configured preview deployment. No push or publication occurred.
+
+Independent release-lead review accepts the canonical summary/detail rule and its existing
+fixture extension. The material limit, authoritative link and relevant recovery explanation
+remain required; original detection controls and historical counts remain. The release
+record now distinguishes the verified public baseline from the local candidate and offline
+preview. Actual use and owner acceptance remain in the project's native record.
+
+11 required checks verified, 0 failed; independent source review accepted locally. Real-project
+use, owner acceptance and public release are separate; no public release is claimed.
+
 ## Production-process documentation and factual draft, 8 October 2026
 
 Commission: add every named production-process stage as a README study/build task and prepare
@@ -95,28 +208,28 @@ were not rerun for this documentation package.
 8 documentation items verified, 0 failed, 0 not verified of 8. Runtime implementation and
 real-project acceptance remain separate from the authorised documentation publication.
 
+## Documentation release and served verification, 8 October 2026
 
-## Authorised documentation release checks, 8 October 2026
+The owner authorised publication. The release lead pushed the documentation-only source
+[994fda8](https://github.com/melbinjp/jules-prompts/commit/994fda836bc78a8a13cb1810525913b52ef74ad3)
+from the `d5bacd2` baseline. Only README, VISION, RELEASE and the documentation receipt changed.
+The earlier `e6ad212`/`cd9bb24` guidance candidate and its receipts remain local and separate;
+none of its guidance, generated forms or fixture changes were published by this release.
 
-The owner authorised push and publication. The release checkout starts at `d5bacd2` and
-changes only README, VISION, RELEASE and this documentation receipt. Canonical guidance,
-generated forms, archive, fixtures, scripts and workflows remain byte-identical to that
-baseline. The earlier development candidate is separate.
+The release lead supplied the following observed evidence. Local release checks are distinct
+from hosted CI and served-content verification.
 
-All eleven mandatory checks pass on this exact release source: emitter agreement; library
-integrity; conductor references (15 files, 190 local and 181 section references); conductor
-mutation tests (18); time-limit tests (10); byte tests (9); trial-preparation tests (3);
-inventory mapping (1,825/1,825); trace checks (29 mutations); harness conformance (12 mutations);
-and the fresh offline Pages build's site check (62 pages, 144 checks). The installed Pages
-image ran without network, with read-only source and a separate fresh output. Source, build
-and index agree on archive SHA-256
-`3618299c7d97b2dca238126f8aa8966fc42df16207350fc1938c3c8c32694a61`.
+| Publication item | Observed evidence | Result |
+|---|---|---|
+| Scoped source release | Main received exact documentation commit `994fda836bc78a8a13cb1810525913b52ef74ad3`; the baseline package is unchanged | verified |
+| Local release gates | All eleven required checks pass on the isolated documentation-release source, including the fresh offline Pages build (62 pages, 144 checks) | verified |
+| Jules hosted documentation | [Pages run 37743548593](https://github.com/melbinjp/jules-prompts/actions/runs/37743548593) succeeded for exact `994fda8`; main and raw README retain all 17 stages and evidence rows | verified |
+| Served conductor package | Live `llms.txt`, all 15 served conductor files and archive agree with `d5bacd2`; archive SHA-256 is `3618299c7d97b2dca238126f8aa8966fc42df16207350fc1938c3c8c32694a61` | verified |
+| Article hosted build | Log commit `6acab449ecbb3ca89910338e057fd229650536ec`; build 37743572726 and Pages 37743569267 succeed, and latest Pages names that exact commit | verified |
+| Article and discovery content | [Article](https://log.wecanuseai.com/p/enforced-production-process.html), index, feed and sitemap return HTTP 200 and match the generated content after LF normalization | verified |
+| Actual article inspection | Release lead used real-browser to inspect the live opening, all 17 vertically listed stages and complete 9,233-character text; final article writing review passes with grade 12.5 | verified |
+| Hosted cross-platform integrity | [Integrity run 37743548928](https://github.com/melbinjp/jules-prompts/actions/runs/37743548928) completed successfully at exact `994fda8`; Ubuntu, Windows and the site job passed, including both conformance mutation suites | verified |
 
-The publication article adds the reproducible inventory-count command, links the README
-section and states the limit of private historical evidence. Its generated page was inspected
-through real-browser using the existing site style. All 17 stages are retained. The writing
-checks and independent factual/privacy review pass; publishing requirements does not release
-runtime enforcement.
-
-11 release gates verified, 0 failed, 0 not verified of 11. Hosted deployment and served bytes
-must be observed after the push; no hosted outcome is inferred from these local gates.
+8 publication items verified, 0 failed, 0 not verified of 8. The documentation and article
+are published; whole-sequence runtime enforcement, the earlier guidance candidate's release
+and real-project acceptance remain separate.

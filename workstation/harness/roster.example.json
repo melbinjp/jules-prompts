@@ -1,0 +1,26 @@
+{
+  "service": {"public_key": "<the lair service public key: lair service-key, written by the bootstrap>"},
+  "verifiers": {
+    "melbin": {"kind": "human", "operator": "melbin", "roles": ["owner"],
+               "public_key": "<owner key: queue registration and work items only; keep it off the agents' machine (hardware key)>"},
+    "asha": {"kind": "human", "operator": "asha", "roles": ["inspector", "signoff", "spec-approver"],
+             "public_key": "<base64 Ed25519 public key from lair keygen>"},
+    "reviewer-bot": {"kind": "agent", "operator": "ci-reviewer", "trust_domain": "github-actions",
+                     "roles": ["signoff", "verifier", "spec-approver"],
+                     "public_key": "<key held only as a GitHub Actions secret, never on the lair>"}
+  },
+  "agents": {
+    "claude-1": {"operator": "anthropic-claude-code"},
+    "codex-1": {"operator": "openai-codex"},
+    "jules-1": {"operator": "google-jules"}
+  },
+  "instruments": {
+    "level-01": {"kind": "digital level", "calibration_due": "2027-01-31", "certificate": "<lab certificate number>",
+                 "uncertainty": {"mm/m": 0.1}, "serial": "<serial>"}
+  },
+  "policy": {
+    "*": {"min_tier": "standard", "spec_approval_tiers": ["standard", "full"], "allow_doer_reading": false},
+    "physical": {"min_criteria": 2, "max_tolerance": {"tilt along the shelf": 2}},
+    "service": {"allow_doer_reading": true}
+  }
+}

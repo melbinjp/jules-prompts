@@ -1,0 +1,13 @@
+# docproof: README and docs claims checked against the repository. It needs full history; a
+# shallow clone makes it skip every path judgement.
+name: gate-docs
+on: { workflow_call: {} }
+permissions: { contents: read }
+jobs:
+  docproof:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: melbinjp/docproof@<pinned-sha>   # pin to a commit; docproof has no release tags yet
+        with: { fail-on-findings: "true" }

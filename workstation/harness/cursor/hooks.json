@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [ { "command": "\"{{LAIR_PYTHON}}\" -m lair hook cursor pretool", "failClosed": true } ],
+    "preToolUse": [ { "command": "\"{{LAIR_PYTHON}}\" -m lair hook cursor pretool", "failClosed": true } ],
+    "stop": [ { "command": "\"{{LAIR_PYTHON}}\" -m lair hook cursor stop", "loop_limit": 5 } ]
+  }
+}

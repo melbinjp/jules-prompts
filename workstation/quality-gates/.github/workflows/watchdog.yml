@@ -1,0 +1,25 @@
+# Daily: every registered repository still has its ruleset, pinned gate, CODEOWNERS and contract,
+# and its last gate run on main is green. Read-only token; the report is the job summary.
+name: watchdog
+on:
+  schedule: [{ cron: "30 2 * * *" }]
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Scan
+        env:
+          GH_TOKEN: ${{ secrets.WATCHDOG_READ_TOKEN }}
+          GH_REPOSITORY_OWNER: ${{ github.repository_owner }}
+          GH_GATE_SHA: ${{ vars.GATE_SHA }}
+        run: |
+          set -euo pipefail
+          python workstation/lair/watchdog.py "${GH_REPOSITORY_OWNER}" repos.json "${GH_GATE_SHA}" > report.md
+      - name: Publish report
+        if: always()
+        run: cat report.md >> "$GITHUB_STEP_SUMMARY"

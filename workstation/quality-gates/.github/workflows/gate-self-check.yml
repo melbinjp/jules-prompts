@@ -1,0 +1,26 @@
+# Fails when the calling repository can report success while a check failed.
+name: gate-self-check
+on: { workflow_call: {} }
+permissions: { contents: read }
+jobs:
+  no-silent-exits:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Silent exits in workflows
+        run: |
+          set -euo pipefail
+          pat='continue-on-error:[[:space:]]*true|\|\|[[:space:]]*true|\|\|[[:space:]]*exit[[:space:]]+0|\|[[:space:]]*tee[[:space:]]|--passWithNoTests'
+          if grep -rEn "$pat" .github/workflows; then
+            echo "::error::A workflow step can hide a failure. Remove the pattern above."; exit 1
+          fi
+      - name: Skipped tests
+        run: |
+          set -euo pipefail
+          pat='(it|test|describe)\.skip\(|xit\(|@pytest\.mark\.skip|pytest\.skip\(|unittest\.skip'
+          if grep -rEn --exclude-dir={node_modules,.git,vendor,dist} "$pat" .; then
+            echo "::error::Skipped tests found. Fix or delete them (harness/AGENTS.md §Prove it can fail)."; exit 1
+          fi
+      - name: Contract block present
+        run: |
+          grep -q '<!-- quality-gates:contract:begin' AGENTS.md || { echo "::error::AGENTS.md has no quality-gates contract block"; exit 1; }

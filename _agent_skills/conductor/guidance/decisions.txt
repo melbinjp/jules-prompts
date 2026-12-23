@@ -76,6 +76,24 @@ same failures appear whether the choice is a database, a board, a caterer or a m
   existing methods`). The owner's named option and an accepted method can both be evaluated;
   that does not authorise a contradictory change.
 
+## Proven tools first
+
+Adopt mature, actively maintained off-the-shelf libraries, frameworks, and services before
+building custom code. Solved primitives (authentication, storage, queues, parsing, UI kits,
+billing, and observability) already have tested implementations.
+
+- **Prototype fast with proven defaults.** Pick current, maintained tools with active releases
+  and a clear upgrade path. Verify licence compatibility, maintenance status, and known
+  vulnerabilities before adoption (`software.md §Dependencies`).
+- **Build custom only after a verified failure.** Write custom code only when existing tools
+  fail a recorded requirement, hard limit, or measured budget. Record the failed requirement
+  and the tools checked in the ADR.
+- **Keep boundaries replaceable.** Wrap each external library or service behind a small
+  interface or adapter. Use it to swap tools or harden into production without a rewrite
+  (`§A way out and a reopening condition`).
+- **Do not treat popularity as proof.** Active maintenance, security record, licence fit,
+  and a small test on real inputs decide the choice (`§Evidence`).
+
 ## Criteria before scores
 
 1. **Write the criteria and any justified weights before scoring candidates, and record them**

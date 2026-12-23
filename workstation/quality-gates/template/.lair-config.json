@@ -1,0 +1,5 @@
+{
+  "verify": "npm run verify",
+  "protected": [".github/**", ".lair/config.json", ".githooks/**", ".claude/**", ".codex/**",
+                ".cursor/**", "CODEOWNERS", "AGENTS.md", ".pre-commit-config.yaml"]
+}

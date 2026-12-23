@@ -1,0 +1,9 @@
+{
+  "Utily": {"class": "software", "tier": "full"},
+  "citerag": {"class": "software", "tier": "full"},
+  "f1-shield": {"class": "hybrid", "tier": "standard"},
+  "laptop-shield": {"class": "software", "tier": "standard"},
+  "studiedcut": {"class": "service", "tier": "standard"},
+  "research_notes": {"class": "service", "tier": "basic"},
+  "sadya-booking": {"class": "software", "tier": "standard"}
+}

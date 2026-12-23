@@ -1,0 +1,8 @@
+# Gate files need the owner's review. Everything else is reviewed by the reviewer bot.
+/.github/            @melbinjp
+/.lair/config.json   @melbinjp
+/AGENTS.md           @melbinjp
+/.claude/            @melbinjp
+/.codex/             @melbinjp
+/.cursor/            @melbinjp
+/.pre-commit-config.yaml @melbinjp

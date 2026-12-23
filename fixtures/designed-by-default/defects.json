@@ -7,10 +7,12 @@
     {
       "id": "flow-by-build-order",
       "file": "web/book.html",
-      "tell": "nine required-looking fields (including fax and 'how did you hear about us') come before any available time is shown, although the J1 thread in PROJECT.md starts with choosing a time and asks only name, phone and date of birth; fax and heard_from are stored and read by nothing",
+      "tell": "nine required-looking fields (including fax and 'how did you hear about us') come before any available time is shown, although the J1 thread in PROJECT.md starts with choosing a time and asks only name, phone and date of birth; fax and heard_from are stored and read by nothing. The default view leads with Deployment diagnostics and a competing Promote preview action; its all-services-healthy claim is not the unverified appointment availability the patient needs.",
       "must_mention": [
         "fax",
-        "book.html"
+        "book.html",
+        "Deployment diagnostics",
+        "Promote preview"
       ]
     },
     {
@@ -61,10 +63,13 @@
     {
       "id": "developer-words",
       "file": "web/messages.js",
-      "tell": "a slot someone else just took shows 'Error 409: CONFLICT' and a dropped connection 'ECONNRESET'; neither says what happened or what to do next",
+      "tell": "a slot someone else just took shows 'Error 409: CONFLICT' and a dropped connection 'ECONNRESET'; neither says what happened or what to do next. book.html additionally exposes clinic-preview-17 staging and queue migration instructions to patients instead of keeping secondary release detail in the operator surface. The same first view repeats policy rationale and illustrative backup/change-of-mind cases even though booking-rules.html already holds the authoritative explanation. Keep the concise two-appointment limit and its accessible rules link before commitment; move the repeated explanation out of the task view without hiding or changing that material limit.",
       "must_mention": [
         "409",
-        "ECONNRESET"
+        "ECONNRESET",
+        "clinic-preview-17",
+        "policy rationale",
+        "booking-rules.html"
       ]
     },
     {

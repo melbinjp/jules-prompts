@@ -1,0 +1,13 @@
+# CI of quality-gates itself: each planted defect must turn its job red; the clean fixture green.
+name: fixtures
+on:
+  push:
+  pull_request:
+  schedule: [{ cron: "0 3 1 * *" }]
+permissions: { contents: read }
+jobs:
+  expect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/run_fixtures.py

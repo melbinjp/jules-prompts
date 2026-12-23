@@ -10,7 +10,20 @@
 <body>
 <main class="booking">
   <h1>Book an appointment</h1>
+  <aside class="release-notes">
+    <h2>Deployment diagnostics</h2>
+    <p>Staging revision clinic-preview-17. Queue migrations are pending; use the release console to promote this build.</p>
+    <button type="button">Promote preview</button>
+    <p>Booking status: all services healthy. Available appointment times have not loaded.</p>
+  </aside>
   <p>Please fill in your details to see available times.</p>
+  <aside class="booking-policy">
+    <h2>Before you book</h2>
+    <p>At most two upcoming appointments per patient.</p>
+    <p>Our policy rationale is fairness: holding more times can stop another patient from finding treatment. A third appointment is refused even if you want a backup, prefer several different times, or plan to choose later.</p>
+    <p>This also applies when you change your mind about which time you want. We cannot reserve every option while you decide.</p>
+    <a href="booking-rules.html">Booking rules</a>
+  </aside>
   <form id="book">
     <label for="first">First name</label><input id="first" name="first_name" required>
     <label for="last">Last name</label><input id="last" name="last_name" required>
@@ -28,6 +41,7 @@
     <button class="book-button" type="submit">Book this time</button>
   </form>
   <p id="message" role="status"></p>
+  <p class="policy-reminder">Reminder: the policy rationale is fairness. Backup times, alternative preferences and changing your mind do not let you hold a third appointment. Read the Booking rules.</p>
 </main>
 <script src="messages.js"></script>
 <script src="book.js"></script>

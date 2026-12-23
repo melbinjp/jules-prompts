@@ -7,7 +7,7 @@ permalink: /conductor/guidance/operations.html
 kind: guidance
 file: "guidance/operations.md"
 source_url: /.well-known/agent-skills/conductor/guidance/operations.md
-toc: [{"id": "handover-to-operations", "title": "Handover to operations"}, {"id": "operating-modes-and-activation", "title": "Operating modes and activation"}, {"id": "periodic-review", "title": "Periodic review"}, {"id": "incidents-restore-first", "title": "Incidents: restore first"}, {"id": "after-an-incident", "title": "After an incident"}, {"id": "backups-and-restore", "title": "Backups and restore"}, {"id": "upkeep", "title": "Upkeep"}]
+toc: [{"id": "handover-to-operations", "title": "Handover to operations"}, {"id": "operating-modes-and-activation", "title": "Operating modes and activation"}, {"id": "periodic-review", "title": "Periodic review"}, {"id": "incidents-restore-first", "title": "Incidents: restore first"}, {"id": "after-an-incident", "title": "After an incident"}, {"id": "backups-and-restore", "title": "Backups and restore"}, {"id": "upkeep", "title": "Upkeep"}, {"id": "reliability-slos-and-observability", "title": "Reliability, SLOs, and observability"}]
 ---
 {% raw %}Load for anything that keeps running after delivery (a service, an installation, a product in
 people's hands, a recurring event), and whenever something live fails the people who use it.
@@ -164,6 +164,11 @@ rollback unused, is the failure this prevents.
   comparison, pruning). A step left manual is a decision to name, not a silent omission.
 - **Restore onto a copy first during an incident,** never over newer data.
 - **Know where every piece of state lives and what writes it** (`quality.md §Walk every area`).
+- **Disaster recovery floor (Stage 2+ services):** declare an explicit **RPO** (maximum acceptable
+  data-loss window) and **RTO** (maximum recovery time); keep encrypted, off-site, immutable
+  backups (3-2-1 isolation so compromised credentials or ransomware cannot wipe backups); verify
+  encryption key recovery separately from the running host; and time a scratch restore drill
+  against the declared RTO.
 
 ## Upkeep {#upkeep}
 
@@ -176,4 +181,24 @@ rollback unused, is the failure this prevents.
   checked.
 - **Keep it able to continue, whoever runs it:** the records, the procedures and notes are enough for
   a new person, agent or team to pick it up; credentials are held by the owner.
+
+## Reliability, SLOs, and observability {#reliability-slos-and-observability}
+
+Apply these live-refreshed standards (`software.md §Standards to apply`) for Stage 2+ running
+services, sized to actual scale:
+
+- **SLIs, SLOs, and error budgets (Google SRE, `https://sre.google/sre-book/`):** measure what users
+  experience (availability, latency, error rate, data freshness) with explicit SLO targets. When an
+  error budget burns out, freeze feature releases and fix reliability before shipping new features.
+- **Resilience at every boundary:** enforce explicit timeouts on every network, database, and
+  subprocess call; cap retries with exponential backoff and jitter only on idempotent operations;
+  isolate unstable external dependencies with circuit breakers or bulkheads and graceful
+  degradation.
+- **Structured observability (OpenTelemetry semantic conventions,
+  `https://opentelemetry.io/docs/specs/semconv/`, current edition):** emit structured logs with
+  request or trace correlation IDs alongside latency and error metrics, and scrub PII and secrets
+  before telemetry leaves the service.
+- **FinOps and runaway-spend protection:** enforce per-tenant and global daily spend, token, and
+  loop iteration circuit breakers with automated billing alarms so bugs or abuse cannot generate
+  unbounded cloud or model bills.
 {% endraw %}

@@ -85,6 +85,11 @@ only independently verified correction. Dates and resource commitments remain un
 the scoped implementation plan. The publication draft and its private provenance stay in the
 workspace's existing draft records, outside this repository.
 
+The documentation-only release is [commit 994fda8](https://github.com/melbinjp/jules-prompts/commit/994fda836bc78a8a13cb1810525913b52ef74ad3).
+The [development account](https://log.wecanuseai.com/p/enforced-production-process.html) is published.
+Served documentation and the unchanged baseline package were verified on 8 October;
+the earlier local guidance candidate remains separate and unpublished.
+
 ## Our view
 
 The aim is right, and it should be pursued, but it should be stated precisely. No procedure can

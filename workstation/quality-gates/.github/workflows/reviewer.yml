@@ -1,0 +1,29 @@
+# Independent review: a reviewer agent that is not the author, on a separate bot account that
+# can approve but not merge or administer. It is given the diff, the spec and the evidence, and
+# only the review sections of the conductor. Its approval counts toward the ruleset; CODEOWNERS
+# still requires the owner for gate files.
+name: reviewer
+on:
+  workflow_call:
+    secrets:
+      REVIEWER_TOKEN: { required: true }   # token of the reviewer bot account (approve only)
+permissions: { contents: read, pull-requests: read }
+jobs:
+  review:
+    if: github.event.pull_request.user.login != 'lair-reviewer-bot'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Build the review packet
+        env:
+          GH_BASE_REF: ${{ github.base_ref }}
+        run: |
+          set -euo pipefail
+          git diff "origin/${GH_BASE_REF}...HEAD" > review-diff.patch
+          ls .lair/tasks/*/spec.json .lair/tasks/*/evidence.json
+      # The reviewer harness step is chosen at install time (whichever agent CLI the owner runs in
+      # CI). It must exit non-zero to request changes, and posts its review with REVIEWER_TOKEN.
+      - name: Run reviewer
+        env: { GH_TOKEN: "${{ secrets.REVIEWER_TOKEN }}" }
+        run: ./.github/reviewer/run.sh review-diff.patch

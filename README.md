@@ -111,6 +111,9 @@ Missing evidence or a failed check stops the run. Fix the cause. Verify before m
 The conductor now supplies guidance and some checks. It does not yet enforce this whole sequence.
 [The vision and its open gaps](docs/VISION.md) remain the work authority.
 
+Documentation published on 8 October 2026: [the released source](https://github.com/melbinjp/jules-prompts/blob/994fda836bc78a8a13cb1810525913b52ef74ad3/README.md#from-an-idea-to-a-production-system-the-next-build-task)
+and [the development account](https://log.wecanuseai.com/p/enforced-production-process.html).
+
 The source analysis named these **17 stages**, all retained here. They are a starting inventory,
 not a standardised count or a limit on coverage:
 

@@ -1,0 +1,91 @@
+# Reusable gate for Node projects. Call from a repository with:
+#   uses: <owner>/quality-gates/.github/workflows/gate-node.yml@<pinned-sha>
+# Every step's exit code is the tool's. Do not add continue-on-error or `|| true` anywhere.
+name: gate-node
+on:
+  workflow_call:
+    inputs:
+      tier: { type: string, default: full }          # full | standard | basic
+      node-version: { type: string, default: "20" }
+      working-directory: { type: string, default: "." }
+      coverage-floor: { type: number, default: 70 }    # percent of lines
+      audit-level: { type: string, default: high }
+
+permissions:
+  contents: read
+
+jobs:
+  secrets:
+    uses: melbinjp/quality-gates/.github/workflows/gate-secrets.yml@0000000000000000000000000000000000000000
+
+  verify:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: "${{ inputs.working-directory }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "${{ inputs.node-version }}", cache: npm, cache-dependency-path: "${{ inputs.working-directory }}/package-lock.json" }
+      - run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Typecheck
+        if: inputs.tier != 'basic'
+        run: npm run typecheck
+      - name: Tests with coverage
+        if: inputs.tier != 'basic'
+        run: npm test -- --coverage
+      - name: Coverage floor
+        if: inputs.tier == 'full'
+        env:
+          GH_COVERAGE_FLOOR: ${{ inputs.coverage-floor }}
+        run: |
+          set -euo pipefail
+          f=coverage/coverage-summary.json
+          test -f "$f" || { echo "::error::$f missing: configure the json-summary coverage reporter"; exit 1; }
+          pct=$(node -p "require('./$f').total.lines.pct")
+          echo "lines covered: $pct% (floor ${GH_COVERAGE_FLOOR}%)"
+          node -e "process.exit($pct >= ${GH_COVERAGE_FLOOR} ? 0 : 1)"
+      - name: Build
+        if: inputs.tier != 'basic'
+        run: npm run build --if-present
+
+  audit:
+    if: inputs.tier != 'basic'
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: "${{ inputs.working-directory }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "${{ inputs.node-version }}" }
+      - env:
+          GH_AUDIT_LEVEL: ${{ inputs.audit-level }}
+        run: npm audit --omit=dev --audit-level=${GH_AUDIT_LEVEL}
+
+  deadcode:
+    if: inputs.tier == 'full'
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: "${{ inputs.working-directory }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "${{ inputs.node-version }}" }
+      - run: npm ci
+      - name: Circular imports
+        run: npx --yes madge@8 --circular --extensions js,jsx,ts,tsx src
+      - name: Unused files, exports and dependencies
+        run: npx --yes knip@5
+      # Duplicate class members are caught by ESLint `no-dupe-class-members`, required by the
+      # contract's lint config; the Lint step above fails on them.
+
+  codescan:
+    if: inputs.tier != 'basic'
+    uses: melbinjp/quality-gates/.github/workflows/gate-codescan.yml@0000000000000000000000000000000000000000
+    with: { language: javascript-typescript }
+    permissions: { contents: read, security-events: write, actions: read }
+
+  docs:
+    if: inputs.tier != 'basic'
+    uses: melbinjp/quality-gates/.github/workflows/gate-docs.yml@0000000000000000000000000000000000000000
+
+  self-check:
+    uses: melbinjp/quality-gates/.github/workflows/gate-self-check.yml@0000000000000000000000000000000000000000

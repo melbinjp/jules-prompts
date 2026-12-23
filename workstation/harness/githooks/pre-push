@@ -1,0 +1,2 @@
+#!/bin/sh
+"{{LAIR_PYTHON_POSIX}}" -m lair hook git pre-push || exit 1

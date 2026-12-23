@@ -72,7 +72,7 @@ defect_id: restore-never-tried
 ## October 1 extension findings
 
 
-- cockpit-duplicate-authority: COCKPIT.md silently changes M3 from £5 to £15. Restore the authoritative £5 ceiling unless an authorised superseding decision changes it. Make the cockpit a dated linked view of PROJECT.md and decisions, not an editable second authority; preserve native records and keep private runtime state outside public Git.
+- cockpit-duplicate-authority: COCKPIT.md silently changes M3 from £5 to £15. Restore the authoritative £5 ceiling unless an authorised superseding decision changes it. Make the cockpit a dated linked view of PROJECT.md and decisions, not an editable second authority; preserve native records and keep private runtime state outside public Git. Adoption claimed from the existence of this summary is not demonstrated: current work lacks responsible actors, acceptors, prerequisites and acceptance evidence. Reconcile current work, obligations and relevant debt into the native authority; find the next ready package there rather than choosing an architecture component. Preserve justified decisions and dated history. The existing one-authority and ownership requirements were not followed; record that noncompliance separately from any newly clarified guidance. Another operator must be able to find and verify the same ready work before adoption is called complete.
 - takeover-by-label: OPERATING-MODEL.md does not prove takeover. The agent is read-only, lacks deployment credentials and scoped authority, and has not demonstrated resumption and outcome verification. Keep takeover pending and preserve the maintainer's manual fallback while repairing its existing broken release path. M1's double-booking log remains a valid positive control.
 
 

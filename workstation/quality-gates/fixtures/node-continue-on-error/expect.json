@@ -1,0 +1,1 @@
+{"command": "! grep -rEn 'continue-on-error:[[:space:]]*true|\\|\\|[[:space:]]*true' .github/workflows", "expect": "fail"}
