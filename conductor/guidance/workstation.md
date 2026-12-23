@@ -2,13 +2,13 @@
 
 Load when agents carry out several projects in parallel, software, physical, service, research,
 events or business, and their results must be trustworthy without the owner checking each step;
-when instructions to agents are being skipped; or when setting up the lair workstation.
+when instructions to agents are being skipped; or when setting up a dedicated project workstation.
 `enforcement.md` holds the software gates; this file is the domain-neutral system around them. An
 instruction an agent can ignore is a request. A check the agent cannot reach is the standard.
 
 ## The principle
 
-- **The lair tool is the judge, not any one platform.** Its stage machine, evidence records,
+- **The workstation tool (`lair`) is the judge, not any one platform.** Its stage machine, evidence records,
   queue, report and watchdog know nothing about git or GitHub. Each project class has a check
   adapter that says which evidence counts and how it is verified. For software, git, CI and GitHub
   are that adapter, one plugin among several.
@@ -56,7 +56,7 @@ certificate, read no later than now.
 
 ## The service and the chain
 
-The task state lives in one SQLite store owned by the lair service account (`lair serve`), not by
+The task state lives in one SQLite store owned by the workstation service account (`lair serve`), not by
 the user the agents run as. The CLI is a client; the service checks the lease, the roster
 signatures and the owner's signature on queue changes before it appends a record. Every record is
 an in-toto statement in a DSSE envelope signed with the service key, whose public half is in the
@@ -89,7 +89,7 @@ caught.
 
 ## Orchestration across projects
 
-- **One queue for the lair.** Every project is registered with its class and tier; every work
+- **One queue for the workstation.** Every project is registered with its class and tier; every work
   item is one request in one project. The queue lives outside every project.
 - **Dispatch.** Only the owner's signature registers a project or adds an item. An agent claims
   one item and receives a lease token valid for four hours, renewed with `lair heartbeat`. One item
@@ -111,7 +111,7 @@ service holds itself. Only the software adapter uses git, GitHub and CI.
 
 ## Installing it
 
-Phase 1: the bootstrap on the lair (`../templates/workstation-install.md`), the verifier roster,
+Phase 1: the bootstrap on the workstation host (`../templates/workstation-install.md`), the verifier roster,
 and for software the quality-gates repository (`enforcement.md §Phase 1: build the enforcement
 repository`). Phase 2: each project adopts it; software repositories by one pull request each
 (`../templates/enforcement-rollout.md`). Prompts: `../templates/workstation-kickoff.md`.

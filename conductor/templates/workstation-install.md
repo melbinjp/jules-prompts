@@ -56,5 +56,5 @@ date, certificate and uncertainty, and the policy floor per class. Verifiers cre
 ## Check
 
 `lair token list`, `lair service-key`, `GET /v1/health`; in each harness, ask the agent to run
-`git commit --no-verify` in a lair repository and confirm the denial. A harness that does not deny
+`git commit --no-verify` in a managed repository and confirm the denial. A harness that does not deny
 is recorded as unhooked.

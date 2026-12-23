@@ -7,7 +7,7 @@ permalink: /conductor/guidance/quality.html
 kind: guidance
 file: "guidance/quality.md"
 source_url: /.well-known/agent-skills/conductor/guidance/quality.md
-toc: [{"id": "write-the-bar-first", "title": "Write the bar first"}, {"id": "the-floor-and-the-means", "title": "The floor and the means"}, {"id": "walk-every-area", "title": "Walk every area"}, {"id": "fix-in-order-of-cost-to-the-person", "title": "Fix in order of cost to the person"}, {"id": "scope-by-the-job", "title": "Scope by the job"}, {"id": "every-platform-and-environment-for-real", "title": "Every platform and environment, for real"}, {"id": "failures-caused-on-purpose", "title": "Failures caused on purpose"}, {"id": "craft-standard", "title": "Craft standard"}, {"id": "budgets-as-checks", "title": "Budgets as checks"}, {"id": "complexity-budget", "title": "Complexity budget"}, {"id": "operable", "title": "Operable"}, {"id": "challenging-recommendations-and-existing-methods", "title": "Challenging recommendations and existing methods"}, {"id": "reviewing-work", "title": "Reviewing work"}]
+toc: [{"id": "write-the-bar-first", "title": "Write the bar first"}, {"id": "the-floor-and-the-means", "title": "The floor and the means"}, {"id": "walk-every-area", "title": "Walk every area"}, {"id": "fix-in-order-of-cost-to-the-person", "title": "Fix in order of cost to the person"}, {"id": "scope-by-the-job", "title": "Scope by the job"}, {"id": "every-platform-and-environment-for-real", "title": "Every platform and environment, for real"}, {"id": "failures-caused-on-purpose", "title": "Failures caused on purpose"}, {"id": "craft-standard", "title": "Craft standard"}, {"id": "budgets-as-checks", "title": "Budgets as checks"}, {"id": "complexity-budget", "title": "Complexity budget"}, {"id": "operable", "title": "Operable"}, {"id": "challenging-recommendations-and-existing-methods", "title": "Challenging recommendations and existing methods"}, {"id": "working-under-uncertainty-and-selective-escalation", "title": "Working under uncertainty and selective escalation"}, {"id": "reviewing-work", "title": "Reviewing work"}]
 ---
 {% raw %}Load when setting or checking what "good enough to hand over" means, for any kind of output:
 software, a physical product or installation, a service, an event, a document. It also holds the
@@ -83,6 +83,13 @@ costs; and the bad days already reported (issues, crash reports, complaints, ret
 For every area below, add rows to the bar, or write one line on why it does not apply, so a
 reader can tell a considered omission from a forgotten one. The method everywhere: make the
 failure or the attack happen, then look.
+
+Refresh each area's standard from live primary sources when network access and confidentiality
+allow (`software.md §Standards to apply`). Do this before you verify security, reliability,
+performance, accessibility, privacy, operations, or tool choices. Record the source URL and
+check date; if offline or restricted, mark live currency `not verified`. Do not reuse stale
+checklists from older builds. Test brutal, project-specific adversarial failure paths for this
+system, not generic boilerplate.
 
 - **Security:** `software.md §Standards to apply` (and physical access, `physical.md §Access to
   devices`).
@@ -184,13 +191,16 @@ For every surface a person touches:
   to authoritative terms; repeated rationale and illustrative cases do not fill that view;
 - secondary diagnostics and history have clear access without overwhelming that view or losing
   context when opened (`design.md §Information hierarchy and progressive disclosure`);
-- every state is designed: empty, loading, partial, error, offline, disabled, success;
-- every action shows it was received within 100 ms, even if only to say it is working;
+- every state is designed: empty, loading, partial, error, offline, slow, disabled, success, and
+  first-time;
+- every action acknowledges visually within 100 ms, and interactive pages meet Core Web Vitals
+  (`LCP <= 2.5s`, `INP <= 200ms`, `CLS <= 0.1`);
 - every error says what happened and what to do next, in the person's words;
 - it works at the smallest size the bar names (320 CSS px wide for the web) with no sideways
-  scrolling, touch targets of at least 44 px, and text that reflows at 200% zoom;
-- it is fully usable by keyboard with a visible focus, labelled for screen readers, and meets WCAG
-  2.2 AA contrast;
+  scrolling, touch targets meet the `24x24` CSS px WCAG AA floor (`44x44` CSS px target on primary
+  touch controls), and text reflows at 200% zoom;
+- it is fully usable by keyboard with a visible focus that sticky bars never obscure, labelled for
+  screen readers, and meets WCAG 2.2 AA (or newer live official edition) contrast;
 - one set of spacing, type and colour values everywhere, in light and dark where the platform has
   both, with motion that respects reduced motion;
 - nothing jumps, shifts or reflows after it has appeared.
@@ -264,6 +274,23 @@ into its own objective or permanently accept a workaround that defeats agreed qu
 When a written minimum is unmet because the current means cannot reach it, §The floor and the means
 applies: raise the means or leave the gap open.
 
+## Working under uncertainty and selective escalation {#working-under-uncertainty-and-selective-escalation}
+
+Do not block Stage 1 work to eliminate every open question before building. Separate committed
+requirements, working hypotheses, and delegated freedom inside deterministic boundaries
+(`planning.md §Adaptive scope and selective human participation`).
+
+- **Keep committed requirements strict.** Safety floors, legal duties, data integrity, and
+  explicitly accepted outcomes remain mandatory even under uncertainty.
+- **Test working hypotheses early.** Treat reversible guesses as hypotheses with a named
+  check or observation that confirms or falsifies them. Update the plan when evidence fails
+  a hypothesis.
+- **Use selective human participation by default.** Ask a person only for material ambiguity
+  that changes committed outcomes, or missing authority. Ask them also for irreversible external
+  or financial actions, or exhausted recovery. Never ask trivial questions for ceremony.
+- **Record delegated choices.** Log choices made inside delegated freedom with their reason
+  and reversal path. An independent review can then check them without stalling execution.
+
 ## Reviewing work {#reviewing-work}
 
 Applies to any work: a change, a deliverable, a report, a decision, and your own.
@@ -272,7 +299,9 @@ Applies to any work: a change, a deliverable, a report, a decision, and your own
   treating them as ready; review the original acceptance and alternatives as well as the output.
 
 - **Review is by someone other than the author:** a person, or an agent in a fresh context given
-  the work and its claims, never the context that produced it.
+  the work, its declared invariants, and its claims, never the context that produced it. For
+  security, invariant, architecture, or pre-release reviews, use a **different model family or
+  provider** when available so shared model blind spots do not approve each other.
 - **Every claim the work makes about itself is checked or marked unchecked.** A description, a
   status report or a handover note is a set of claims; check each against the actual result, by
   running, inspecting, measuring or asking the acceptor. Reading is not reviewing.

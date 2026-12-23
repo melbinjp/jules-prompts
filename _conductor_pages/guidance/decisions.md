@@ -7,7 +7,7 @@ permalink: /conductor/guidance/decisions.html
 kind: guidance
 file: "guidance/decisions.md"
 source_url: /.well-known/agent-skills/conductor/guidance/decisions.md
-toc: [{"id": "which-decisions-need-evidence", "title": "Which decisions need evidence"}, {"id": "options", "title": "Options"}, {"id": "criteria-before-scores", "title": "Criteria before scores"}, {"id": "evidence", "title": "Evidence"}, {"id": "redo-every-number", "title": "Redo every number"}, {"id": "a-way-out-and-a-reopening-condition", "title": "A way out and a reopening condition"}, {"id": "recording-and-superseding-decisions", "title": "Recording and superseding decisions"}, {"id": "asking-the-owner", "title": "Asking the owner"}]
+toc: [{"id": "which-decisions-need-evidence", "title": "Which decisions need evidence"}, {"id": "options", "title": "Options"}, {"id": "proven-tools-first", "title": "Proven tools first"}, {"id": "criteria-before-scores", "title": "Criteria before scores"}, {"id": "evidence", "title": "Evidence"}, {"id": "redo-every-number", "title": "Redo every number"}, {"id": "a-way-out-and-a-reopening-condition", "title": "A way out and a reopening condition"}, {"id": "recording-and-superseding-decisions", "title": "Recording and superseding decisions"}, {"id": "asking-the-owner", "title": "Asking the owner"}]
 ---
 {% raw %}Load for any choice that matters: a platform, supplier, part, provider, library, venue, design,
 route or tool; any decision that would be costly to reverse; and whenever a recorded decision's
@@ -78,6 +78,24 @@ same failures appear whether the choice is a database, a board, a caterer or a m
 - Challenge material premises before commitment (`quality.md §Challenging recommendations and
   existing methods`). The owner's named option and an accepted method can both be evaluated;
   that does not authorise a contradictory change.
+
+## Proven tools first {#proven-tools-first}
+
+Adopt mature, actively maintained off-the-shelf libraries, frameworks, and services before
+building custom code. Solved primitives (authentication, storage, queues, parsing, UI kits,
+billing, and observability) already have tested implementations.
+
+- **Prototype fast with proven defaults.** Pick current, maintained tools with active releases
+  and a clear upgrade path. Verify licence compatibility, maintenance status, and known
+  vulnerabilities before adoption (`software.md §Dependencies`).
+- **Build custom only after a verified failure.** Write custom code only when existing tools
+  fail a recorded requirement, hard limit, or measured budget. Record the failed requirement
+  and the tools checked in the ADR.
+- **Keep boundaries replaceable.** Wrap each external library or service behind a small
+  interface or adapter. Use it to swap tools or harden into production without a rewrite
+  (`§A way out and a reopening condition`).
+- **Do not treat popularity as proof.** Active maintenance, security record, licence fit,
+  and a small test on real inputs decide the choice (`§Evidence`).
 
 ## Criteria before scores {#criteria-before-scores}
 

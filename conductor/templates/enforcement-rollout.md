@@ -1,21 +1,21 @@
 # Rollout plan template
 
 Phase 2 of `../guidance/enforcement.md`: one pull request per repository, in this order. The
-stack and starting state are from the lair survey of 2026-10-16; check them against what runs
+stack and starting state are from the initial repository survey; check them against what runs
 before changing anything (`../SKILL.md §1. Classify the project`).
 
 | # | Repository | Stack | Gate | Tier | Starting state (survey) | First-PR notes |
 |---|---|---|---|---|---|---|
-| 1 | Utily | Node | node | full | ci + staging, Dependabot, AGENTS.md, QUALITY.md | Keep its QUALITY.md lanes; replace ci.yml's checks with the gate call; integration branch `work/utily-review` is unpublished, so ask which base to target |
-| 2 | citerag | FastAPI + React, Qdrant | python (backend) + node (frontend) | full | ci with tests and lint, SECURITY.md | Two jobs in gates.yml with `working-directory` |
-| 3 | DocQA | Vite/JS | node | full | deploy only, eslint, AGENT.md | Rename AGENT.md to AGENTS.md; gate must run before deploy (`needs: gate`) |
-| 3 | DocQA_api | FastAPI, FAISS, HF Spaces | python | full | no tests in CI; sync-to-hf on push | Make sync-to-hf `needs: gate`; tests exist in `tests/` but never run in CI |
-| 4 | 3d_modelview | three.js, webpack | node | full | ci.yml, audit lists dead UI, duplicate methods, orphans | Expect deadcode and lint red on real code: fix in separate PRs (audit items 8-12) or record exceptions with expiry |
-| 5 | rigout | Python MCP server | python | full | strongest: ci, pre-commit, Dependabot, CodeRabbit | Mostly the gate call and contract; remove auto-merge unless it waits on the gate |
-| 6 | docproof, voiceproof, real-browser-mcp, audio_data_transfer, linearty-web, Agent_in | Python / Node | per stack | standard | mixed | One PR each |
-| 7 | audio-editor, image_classification, make-a-call, voice_notes, av_recorder, favicon, Linearty, transcribe, oppu-3d, sadya-booking, hologram, f1-*, laptop-shield, others | static / mixed | static or per stack | basic (lint + secrets) | mostly no CI | Batch in any order; each still its own PR |
+| 1 | `<primary-app>` | Node | node | full | ci + staging, Dependabot, AGENTS.md, QUALITY.md | Keep its QUALITY.md lanes; replace ci.yml's checks with the gate call; if an unpublished integration branch is active, ask which base to target |
+| 2 | `<fullstack-app>` | FastAPI + React | python (backend) + node (frontend) | full | ci with tests and lint, SECURITY.md | Two jobs in gates.yml with `working-directory` |
+| 3 | `<frontend-app>` | Vite/JS | node | full | deploy only, eslint, AGENT.md | Rename AGENT.md to AGENTS.md; gate must run before deploy (`needs: gate`) |
+| 3 | `<api-service>` | FastAPI | python | full | no tests in CI; deploy sync on push | Make sync job `needs: gate`; tests exist in `tests/` but never run in CI |
+| 4 | `<graphics-app>` | Three.js, webpack | node | full | ci.yml, audit lists dead UI, duplicate methods, orphans | Expect deadcode and lint red on real code: fix in separate PRs or record exceptions with expiry |
+| 5 | `<mcp-server>` | Python MCP server | python | full | strongest: ci, pre-commit, Dependabot, CodeRabbit | Mostly the gate call and contract; remove auto-merge unless it waits on the gate |
+| 6 | `<public-tool-a>, <public-tool-b>` | Python / Node | per stack | standard | mixed | One PR each |
+| 7 | `<scripts-repo-a>, <scripts-repo-b>, <prototype-a>` | static / mixed | static or per stack | basic (lint + secrets) | mostly no CI | Batch in any order; each still its own PR |
 
-Local-only (`_positioning`, `lwos`) and archived (`_archive`) repositories are not rolled out;
+Local-only and archived repositories are not rolled out;
 record that decision in `repos.json` notes rather than leaving them unlisted.
 
 ## Each pull request

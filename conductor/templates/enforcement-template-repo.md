@@ -16,7 +16,7 @@ on:
 permissions: { contents: read, security-events: write, actions: read }
 jobs:
   gate:
-    uses: melbinjp/quality-gates/.github/workflows/gate-node.yml@v1   # or gate-python.yml / gate-static.yml
+    uses: <owner>/quality-gates/.github/workflows/gate-node.yml@v1   # or gate-python.yml / gate-static.yml
     with:
       tier: full
       coverage-floor: 70

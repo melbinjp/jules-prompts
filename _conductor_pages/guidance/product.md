@@ -272,6 +272,10 @@ founded at the start.
   data or record written, the evidence that proves it (a test, an inspection, a rehearsal), and
   the measure it moves. An empty cell is a gap in the design. For a service or physical
   delivery the "component" is the procedure, person or equipment that handles the step.
+- **Pair supported journeys with product-specific abuse cases.** For each critical journey,
+  write how a malicious or broken caller could misuse it. Cover skipped steps, replayed
+  requests, wrong-account access, bad values, or floods. Update these abuse cases when features
+  change, and prove in tests that each one fails safely (`software.md §Standards to apply`).
 - The threads keep the flow, the architecture and the data one design rather than three
   (`design.md §Threads to the architecture`).
 - Critical journeys receive the stronger acceptance and user-testing gates. Other supported

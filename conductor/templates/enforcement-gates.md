@@ -1,8 +1,8 @@
 # Gate workflows template
 
 The reusable workflows of the `quality-gates` repository (`../guidance/enforcement.md §Phase 1:
-build the enforcement repository`). Copy them as files; do not paraphrase. Replace `melbinjp` with
-the owner, tag the first green version `v1`, and pin `docproof` to a commit. Each step's exit code
+build the enforcement repository`). Copy them as files; do not paraphrase. Replace `<owner>` with
+the repository owner, tag the first green version `v1`, and pin `docproof` to a commit under its upstream owner. Each step's exit code
 is the tool's; the self-check fails a caller that hides one.
 
 | Workflow | Jobs | Tier switch |
@@ -45,7 +45,7 @@ permissions:
 
 jobs:
   secrets:
-    uses: melbinjp/quality-gates/.github/workflows/gate-secrets.yml@v1
+    uses: <owner>/quality-gates/.github/workflows/gate-secrets.yml@v1
 
   verify:
     runs-on: ubuntu-latest
@@ -104,16 +104,16 @@ jobs:
 
   codescan:
     if: inputs.tier != 'basic'
-    uses: melbinjp/quality-gates/.github/workflows/gate-codescan.yml@v1
+    uses: <owner>/quality-gates/.github/workflows/gate-codescan.yml@v1
     with: { language: javascript-typescript }
     permissions: { contents: read, security-events: write, actions: read }
 
   docs:
     if: inputs.tier != 'basic'
-    uses: melbinjp/quality-gates/.github/workflows/gate-docs.yml@v1
+    uses: <owner>/quality-gates/.github/workflows/gate-docs.yml@v1
 
   self-check:
-    uses: melbinjp/quality-gates/.github/workflows/gate-self-check.yml@v1
+    uses: <owner>/quality-gates/.github/workflows/gate-self-check.yml@v1
 ```
 
 ### `.github/workflows/gate-python.yml`
@@ -136,7 +136,7 @@ permissions:
 
 jobs:
   secrets:
-    uses: melbinjp/quality-gates/.github/workflows/gate-secrets.yml@v1
+    uses: <owner>/quality-gates/.github/workflows/gate-secrets.yml@v1
 
   verify:
     runs-on: ubuntu-latest
@@ -196,16 +196,16 @@ jobs:
 
   codescan:
     if: inputs.tier != 'basic'
-    uses: melbinjp/quality-gates/.github/workflows/gate-codescan.yml@v1
+    uses: <owner>/quality-gates/.github/workflows/gate-codescan.yml@v1
     with: { language: python }
     permissions: { contents: read, security-events: write, actions: read }
 
   docs:
     if: inputs.tier != 'basic'
-    uses: melbinjp/quality-gates/.github/workflows/gate-docs.yml@v1
+    uses: <owner>/quality-gates/.github/workflows/gate-docs.yml@v1
 
   self-check:
-    uses: melbinjp/quality-gates/.github/workflows/gate-self-check.yml@v1
+    uses: <owner>/quality-gates/.github/workflows/gate-self-check.yml@v1
 ```
 
 ### `.github/workflows/gate-static.yml`
@@ -224,7 +224,7 @@ permissions:
 
 jobs:
   secrets:
-    uses: melbinjp/quality-gates/.github/workflows/gate-secrets.yml@v1
+    uses: <owner>/quality-gates/.github/workflows/gate-secrets.yml@v1
 
   verify:
     runs-on: ubuntu-latest
@@ -244,16 +244,16 @@ jobs:
 
   codescan:
     if: inputs.tier != 'basic'
-    uses: melbinjp/quality-gates/.github/workflows/gate-codescan.yml@v1
+    uses: <owner>/quality-gates/.github/workflows/gate-codescan.yml@v1
     with: { language: javascript-typescript }
     permissions: { contents: read, security-events: write, actions: read }
 
   docs:
     if: inputs.tier != 'basic'
-    uses: melbinjp/quality-gates/.github/workflows/gate-docs.yml@v1
+    uses: <owner>/quality-gates/.github/workflows/gate-docs.yml@v1
 
   self-check:
-    uses: melbinjp/quality-gates/.github/workflows/gate-self-check.yml@v1
+    uses: <owner>/quality-gates/.github/workflows/gate-self-check.yml@v1
 ```
 
 ### `.github/workflows/gate-secrets.yml`
@@ -320,7 +320,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
-      - uses: melbinjp/docproof@<pinned-sha>   # pin to a commit; docproof has no release tags yet
+      - uses: <owner>/docproof@<pinned-sha>   # pin to a commit; docproof has no release tags yet
         with: { fail-on-findings: "true" }
 ```
 

@@ -95,21 +95,21 @@ if __name__ == "__main__":
 
 ```json
 {
-  "Utily":         {"tier": "full",     "stack": "node",   "verify": "npm run verify"},
-  "citerag":       {"tier": "full",     "stack": "python", "verify": "make verify"},
-  "DocQA":         {"tier": "full",     "stack": "node",   "verify": "npm run verify"},
-  "DocQA_api":     {"tier": "full",     "stack": "python", "verify": "python -m pytest --cov"},
-  "3d_modelview":  {"tier": "full",     "stack": "node",   "verify": "npm run verify"},
-  "rigout":        {"tier": "full",     "stack": "python", "verify": "python -m pytest --cov"},
-  "docproof":      {"tier": "standard", "stack": "python", "verify": "python -m pytest"},
-  "voiceproof":    {"tier": "standard", "stack": "python", "verify": "python -m pytest"},
-  "real-browser-mcp": {"tier": "standard", "stack": "node", "verify": "npm test"},
-  "audio_data_transfer": {"tier": "standard", "stack": "node", "verify": "npm test"},
-  "linearty-web":  {"tier": "standard", "stack": "node",   "verify": "npm run build"},
-  "audio-editor":  {"tier": "basic",    "stack": "static", "verify": "npx eslint ."},
-  "image_classification": {"tier": "basic", "stack": "static", "verify": "npx eslint ."},
-  "make-a-call":   {"tier": "basic",    "stack": "static", "verify": "npx eslint ."},
-  "voice_notes":   {"tier": "basic",    "stack": "static", "verify": "npx eslint ."},
-  "av_recorder":   {"tier": "basic",    "stack": "static", "verify": "npx eslint ."}
+  "primary-app":   {"tier": "full",     "stack": "node",   "verify": "npm run verify"},
+  "fullstack-app": {"tier": "full",     "stack": "python", "verify": "make verify"},
+  "web-app":       {"tier": "full",     "stack": "node",   "verify": "npm run verify"},
+  "api-service":   {"tier": "full",     "stack": "python", "verify": "python -m pytest --cov"},
+  "graphics-app":  {"tier": "full",     "stack": "node",   "verify": "npm run verify"},
+  "mcp-server":    {"tier": "full",     "stack": "python", "verify": "python -m pytest --cov"},
+  "cli-tool-a":    {"tier": "standard", "stack": "python", "verify": "python -m pytest"},
+  "cli-tool-b":    {"tier": "standard", "stack": "python", "verify": "python -m pytest"},
+  "node-tool-a":   {"tier": "standard", "stack": "node",   "verify": "npm test"},
+  "node-tool-b":   {"tier": "standard", "stack": "node",   "verify": "npm test"},
+  "static-site":   {"tier": "standard", "stack": "node",   "verify": "npm run build"},
+  "scripts-repo":  {"tier": "basic",    "stack": "static", "verify": "npx eslint ."},
+  "prototype-a":   {"tier": "basic",    "stack": "static", "verify": "npx eslint ."},
+  "prototype-b":   {"tier": "basic",    "stack": "static", "verify": "npx eslint ."},
+  "prototype-c":   {"tier": "basic",    "stack": "static", "verify": "npx eslint ."},
+  "prototype-d":   {"tier": "basic",    "stack": "static", "verify": "npx eslint ."}
 }
 ```

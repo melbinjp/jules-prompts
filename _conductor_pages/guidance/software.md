@@ -7,7 +7,7 @@ permalink: /conductor/guidance/software.html
 kind: guidance
 file: "guidance/software.md"
 source_url: /.well-known/agent-skills/conductor/guidance/software.md
-toc: [{"id": "delivery-review-ci-deploy-rollback", "title": "Delivery: review, CI, deploy, rollback"}, {"id": "setup-that-runs-from-cold", "title": "Setup that runs from cold"}, {"id": "tests-that-do-not-need-services", "title": "Tests that do not need services"}, {"id": "tests-that-can-fail", "title": "Tests that can fail"}, {"id": "pipelines-that-can-fail", "title": "Pipelines that can fail"}, {"id": "automations-that-report-their-own-failure", "title": "Automations that report their own failure"}, {"id": "architecture-from-what-runs", "title": "Architecture from what runs"}, {"id": "scoping-a-vague-issue", "title": "Scoping a vague issue"}, {"id": "fixing-a-bug-failing-test-first", "title": "Fixing a bug, failing test first"}, {"id": "complete-changes-nothing-detached", "title": "Complete changes, nothing detached"}, {"id": "reviewing-an-agent-s-change", "title": "Reviewing an agent's change"}, {"id": "security-of-agent-written-code", "title": "Security of agent-written code"}, {"id": "standards-to-apply", "title": "Standards to apply"}, {"id": "error-paths", "title": "Error paths"}, {"id": "data-migrations", "title": "Data migrations"}, {"id": "dependencies", "title": "Dependencies"}, {"id": "documentation-that-matches-the-code", "title": "Documentation that matches the code"}, {"id": "translations", "title": "Translations"}]
+toc: [{"id": "delivery-review-ci-deploy-rollback", "title": "Delivery: review, CI, deploy, rollback"}, {"id": "proven-tools-first", "title": "Proven tools first"}, {"id": "staged-delivery-stage-1-to-stage-3", "title": "Staged delivery: Stage 1 to Stage 3"}, {"id": "setup-that-runs-from-cold", "title": "Setup that runs from cold"}, {"id": "tests-that-do-not-need-services", "title": "Tests that do not need services"}, {"id": "tests-that-can-fail", "title": "Tests that can fail"}, {"id": "pipelines-that-can-fail", "title": "Pipelines that can fail"}, {"id": "automations-that-report-their-own-failure", "title": "Automations that report their own failure"}, {"id": "architecture-from-what-runs", "title": "Architecture from what runs"}, {"id": "scoping-a-vague-issue", "title": "Scoping a vague issue"}, {"id": "fixing-a-bug-failing-test-first", "title": "Fixing a bug, failing test first"}, {"id": "complete-changes-nothing-detached", "title": "Complete changes, nothing detached"}, {"id": "reviewing-an-agent-s-change", "title": "Reviewing an agent's change"}, {"id": "security-of-agent-written-code", "title": "Security of agent-written code"}, {"id": "standards-to-apply", "title": "Standards to apply"}, {"id": "error-paths", "title": "Error paths"}, {"id": "data-migrations", "title": "Data migrations"}, {"id": "dependencies", "title": "Dependencies"}, {"id": "documentation-that-matches-the-code", "title": "Documentation that matches the code"}, {"id": "translations", "title": "Translations"}]
 ---
 {% raw %}Load when the output or the work includes software. Most sections are about the ways agents
 specifically fail: work that reads as finished and is not, tests that cannot fail, pipelines that
@@ -27,6 +27,42 @@ by someone other than the author (`quality.md §Reviewing work`).
   critical journeys watched, a pause that triggers itself at a failure threshold set in advance.
 - **Rollback is one action, and it has been tried.**
 - **Reaching people is its own step** (`product.md §Releasing to people`).
+
+## Proven tools first {#proven-tools-first}
+
+Use mature, maintained libraries, frameworks, and services to prototype fast instead of rebuilding
+solved primitives (`decisions.md §Proven tools first`).
+
+- **Start with proven defaults.** Prefer standard library features or actively maintained
+  packages with compatible licences, reproducible lockfiles, and current security fixes.
+- **Build custom only for a verified gap.** Write a custom replacement only when candidate
+  tools fail a recorded requirement, hard limit, or measured budget. Record what failed.
+- **Keep tool boundaries replaceable.** Put each chosen library or external service behind a
+  thin interface or adapter so the prototype hardens into production cleanly. Do not leak
+  vendor types through core logic.
+- **Check supply-chain basics even in prototypes.** Pin versions in the lockfile, check the
+  licence, and scan for known vulnerabilities (`§Dependencies`,
+  `§Security of agent-written code`).
+- **Refresh live primary documentation first.** Check current upstream docs, release notes, and
+  advisories for each chosen framework, library, or service (`§Standards to apply`). Run this check
+  before you design or build. Record the source URL and check date. If offline or restricted, use
+  a pinned local copy and mark live currency `not verified`.
+
+## Staged delivery: Stage 1 to Stage 3 {#staged-delivery-stage-1-to-stage-3}
+
+Build and harden software in three stages (`planning.md §Staged delivery: one thing working
+first`). Never build Stage 3 machinery to prove Stage 1.
+
+- **Stage 1 (working slice):** Deliver one real end-to-end vertical slice on proven tools.
+  Run deterministic checks from commit 0 using the `basic` or `standard` tier
+  (`enforcement.md §Tiers`). Keep secrets out of source and isolate external effects.
+- **Stage 2 (production hardening):** Upgrade after Stage 1 proves value. Move to the `full`
+  gate tier and add authentication, isolation, and bounded error recovery (`§Error paths`). Add
+  tested backup and restore, observability, and one-action rollback.
+- **Stage 3 (enterprise scale):** Wait for real demand, contracts, or regulations first. Then add
+  multi-tenancy, RBAC, audit trails, and SLA or compliance wrappers.
+
+Leave clean seams in Stage 1 so Stage 2 and Stage 3 add modules instead of rewriting the slice.
 
 ## Setup that runs from cold {#setup-that-runs-from-cold}
 
@@ -344,7 +380,67 @@ objecting. The defect is a check that no longer checks, and the diff looks like 
 Name the standard when making a conformity claim, with its edition; follow these instructions
 either way, since a citation is not an instruction.
 
-- **Security (OWASP ASVS; choose level 1, 2 or 3 by what is at stake).** Write the threat model in
+- **Refresh live primary sources on every project (newer official editions supersede).** Before
+  you design, build, or review, fetch current live open standards, security cheat sheets, and
+  framework docs when network access and confidentiality allow
+  (`confidentiality.md §Using the internet without revealing the work`). For paywalled ISO
+  baselines (`ISO/IEC 25010`, `ISO/IEC/IEEE 42010`, `ISO/IEC 27701`), check current edition and
+  status metadata rather than attempting to fetch full paywalled text. Named editions below are
+  minimum reference baselines; whenever a newer official edition is published, follow the newer
+  live edition and record its URL, edition, and check date in the project record. Never rely
+  silently on model memory or stale rules copied from old projects. If offline or restricted
+  (`confidentiality.md §Working offline`), use a pinned local copy and mark live currency
+  `not verified`.
+- **Secure Product Design (OWASP Secure Product Design Cheat Sheet,
+  `https://cheatsheetseries.owasp.org/cheatsheets/Secure_Product_Design_Cheat_Sheet.html`).**
+  Apply this beside OWASP ASVS and fit every control to this project, not generic boilerplate:
+  - **Trust boundaries and cross-tier checks:** map every trust boundary (client, API, worker,
+    database, webhook, external service). Validate inputs, identity, and state independently on
+    the receiving side (Zero Trust).
+  - **Explicit system and security invariants:** before writing handlers or storage logic, state
+    the unbreakable invariants that must hold across every request order, retry, replay, and
+    concurrent call (tenant and object ownership, state-machine transition order, conservation and
+    no-double-spend, idempotency, fail-closed authorization). Enforce invariants at the server or
+    database boundary, not only in client or helper code, and pass them to independent reviewers.
+  - **Storage integrity and concurrency:** ban app-only check-then-act (TOCTOU) on money, quotas,
+    or inventory; use atomic SQL/CAS updates, row locks (`SELECT ... FOR UPDATE`), or
+    `SERIALIZABLE` isolation alongside DB-enforced `UNIQUE`/`CHECK`/foreign-key constraints. Use
+    a transactional outbox and dead-letter queue (DLQ) wherever a DB write triggers a queue job or
+    external webhook.
+  - **Authentication vs Authorization, IDOR/BOLA, BFLA, and Mass Assignment (OWASP API Security
+    Top 10, `https://owasp.org/API-Security/`):** treat authentication (who the caller is) as
+    separate from authorization (what object and action they may reach). Scope every object read,
+    update, delete, download, and webhook mutation by verified principal and tenant at the query or
+    service layer to prevent Broken Object Level Authorization (IDOR/BOLA); enforce explicit role
+    and permission checks on every admin, staff, internal, and state-changing function to prevent
+    Broken Function Level Authorization (BFLA) across UI, API, workers, and CLI; allowlist writable
+    fields explicitly to prevent Broken Object Property Level Authorization (BOPLA / mass
+    assignment) so callers cannot inject `role`, `owner_id`, `tenant_id`, `status`, or `price`.
+    Prove every sensitive endpoint with at least three caller identities in automated tests:
+    unauthenticated (`401`), authenticated wrong-user or wrong-tenant (IDOR/BOLA probe,
+    `403`/`404`), and authenticated non-privileged role on a privileged action (BFLA probe, `403`).
+  - **Web, session, SSRF, and webhook boundaries:** protect cookie-authenticated mutations against
+    CSRF; enforce session TTL, refresh rotation, revocation on logout/password/role change, and JWT
+    algorithm pinning; restrict CORS to explicit origins (never wildcard or reflected `Origin` with
+    credentials); defend outbound fetches against SSRF (block loopback, RFC 1918, link-local and
+    cloud metadata `169.254.169.254`, DNS rebinding, and re-validate redirects); verify inbound
+    webhooks with constant-time HMAC signatures and replay-window timestamps.
+  - **LLM and agentic tool security (OWASP GenAI / LLM Top 10, `https://genai.owasp.org/`):**
+    when a system invokes models or exposes tools to agents, treat retrieved or external content as
+    untrusted data against indirect prompt injection, scope each tool to least privilege, and
+    validate every tool argument on the server boundary.
+  - **Abuse cases as executable tests:** Pair every feature with concrete adversary abuse cases.
+    Test negative or overflow values, replay, duplicates, privilege or tenant bypass, skipped
+    workflow steps, and resource exhaustion. Prove in automated tests that each abuse case fails
+    safely.
+  - **Secure defaults, minimal surface, and simplicity:** ship locked down by default. Remove
+    unused endpoints, features, and custom cryptography. Do not rely on security by obscurity;
+    defences must hold if source code and URLs are public.
+  - **Root-cause design fixes and right-sized threat modelling:** separate design flaws from
+    coding bugs and fix the design root. Size defences to real threats so you avoid both
+    under-engineering and Stage 1 over-engineering.
+- **Security (OWASP ASVS, `https://owasp.org/www-project-application-security-verification-standard/`;
+  choose level 1, 2 or 3 by what is at stake).** Write the threat model in
   five lines: what is worth taking or breaking, who could reach it, through which entry points. For
   every entry point (a route, a form, an upload, an argument, a message, a webhook, a device port):
   - who may use it, enforced where the caller cannot bypass it, never only in the client;
@@ -355,14 +451,34 @@ either way, since a citation is not an instruction.
     each scoped to the least it needs, and rotatable;
   - transport: TLS, security headers, a content security policy, cookies flagged, cross-origin access
     no wider than needed;
-  - abuse: limits on anything that costs money, sends something to a person, or can be called in a
-    loop;
+  - abuse and FinOps caps: rate limits, max request-body size, pagination `LIMIT`, query-depth and
+    ReDoS bounds, plus per-tenant and global spend/token/loop circuit breakers on anything that
+    costs money, sends messages, or calls paid APIs;
   - try each attack; a defence you reasoned about is not one you tested.
-- **Supply chain (SLSA; OpenSSF practices):** a lockfile with hashes; a known-vulnerability scan and
-  its result; CI actions pinned to a commit; nothing loaded at runtime from a source you do not
-  control; a software bill of materials when the result is distributed; builds that reproduce.
-- **Accessibility (WCAG 2.2 AA):** `design.md §Accessible and inclusive`.
-- **Product quality (ISO/IEC 25010):** its characteristics (functional suitability, performance
+- **Architecture description and modularity (ISO/IEC/IEEE 42010; modular monolith / ports-and-adapters
+  seams):** record costly-to-reverse choices as ADRs (`decisions.md`), document real failure-domain
+  boundaries (process, network hop, database, external provider), isolate domain logic behind thin
+  replaceable adapters, and start Stage 1 as a modular monolith before introducing distributed
+  services (`§Staged delivery: Stage 1 to Stage 3`).
+- **API, contracts, and schema evolution (OpenAPI, `https://spec.openapis.org/`, 3.1+ baseline;
+  RFC 9457 Problem Details, `https://www.rfc-editor.org/rfc/rfc9457`; RFC 8594 Sunset):** define
+  machine-validated schemas for every public or inter-service API; return structured
+  `application/problem+json` errors (`type`, `title`, `status`, `detail`, `instance`) with zero
+  stack traces or secret leaks; require idempotency keys on non-idempotent mutations; use
+  optimistic concurrency (`ETag`/`If-Match` or row versions) for concurrent writers; evolve API,
+  queue, cache, and token schemas via expand-contract so rolling deploys stay backward-compatible,
+  check breaking changes in CI, and publish `Deprecation`/`Sunset` notices before removals.
+- **Privacy and data lifecycle (ISO/IEC 27701; OWASP Privacy Risks,
+  `https://owasp.org/www-project-top-10-privacy-risks/`):** collect only required personal data
+  (data minimization), declare retention TTLs and verified deletion/erasure paths before launch,
+  and scrub PII and credentials before logs, metrics, or traces leave the boundary.
+- **Supply chain (SLSA, `https://slsa.dev/`; OpenSSF Best Practices, `https://www.bestpractices.dev/`):**
+  a lockfile with hashes; a known-vulnerability scan and its result; CI actions pinned to a commit;
+  nothing loaded at runtime from a source you do not control; a software bill of materials when the
+  result is distributed; builds that reproduce.
+- **Accessibility (W3C WCAG AA — `2.2` baseline or newer current edition):**
+  `design.md §Accessible and inclusive`.
+- **Product quality (ISO/IEC 25010, current edition):** its characteristics (functional suitability, performance
   efficiency, compatibility, interaction capability, reliability, security, maintainability,
   flexibility, safety) are walked as areas in `quality.md §Walk every area`.
 

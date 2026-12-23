@@ -46,8 +46,8 @@ Each work package records, in the project's tool (§Work records in the project'
 
 - the deliverable it belongs to;
 - the responsible actor, and who accepts it;
-- acceptance criteria: concrete, checkable conditions on the actual result, agreed before work
-  starts;
+- acceptance criteria: concrete, checkable conditions on the actual result for committed
+  requirements, agreed before work starts (`§Adaptive scope and selective human participation`);
 - the procedure that will produce and verify it (`../SKILL.md §4. Procedures and evidence`);
 - its prerequisites and the resources it needs;
 - an estimate, and dates where the schedule needs them;
@@ -68,6 +68,25 @@ Each work package records, in the project's tool (§Work records in the project'
 - **The first release to real people is an early milestone,** with its route to them ready.
 - **Each milestone ends with a review** before the next starts (`quality.md §Reviewing work`;
   for anything already running, `operations.md §Periodic review`).
+
+## Staged delivery: one thing working first
+
+Prove one real end-to-end vertical slice before adding hardening or scale. Never build
+Stage 3 machinery to prove Stage 1.
+
+| Stage | Goal | What it includes | Gate to enter the next stage |
+|---|---|---|---|
+| Stage 1: Working slice | Prove core value end to end | One real user journey on proven tools; commit-0 `basic` or `standard` checks (`enforcement.md §Tiers`) | Real output works and proves value with its intended user or test case |
+| Stage 2: Production hardening | Safe, reliable real use | `full` gates, auth and isolation, error recovery, tested backup and restore, observability, rollback | Stage 1 value is proven; failure paths and recovery are exercised |
+| Stage 3: Enterprise scale | Serve large demand or compliance | Multi-tenancy, RBAC and audit logs, SLA and compliance wrappers | Real demand, contracts, or regulations require it |
+
+- **Start at the lowest stage that fits.** Do not skip Stage 1 by adding enterprise
+  infrastructure before the core job works.
+- **Graduate by evidence, not optimism.** Move from Stage 1 to Stage 2 only after the working
+  slice proves value. Move from Stage 2 to Stage 3 only on recorded demand or compliance need.
+- **Keep Stage 1 safe to run.** Stage 1 still blocks leaked secrets, checks basic correctness,
+  and respects confidentiality and authority limits. Lower stage does not drop safety floors
+  (`quality.md §The floor and the means`).
 
 ## Dependencies and the schedule
 
@@ -162,6 +181,27 @@ requirement (`decisions.md`); do not build one.
   questions; for each, the cheapest experiment, simulation or prototype that would answer it; run
   the ones that decide the most first; record every result, failures included, as evidence.
   Search prior work first, so the experiment starts where others stopped.
+
+## Adaptive scope and selective human participation
+
+Do not wait to eliminate every open question before building. Inside deterministic boundaries
+(authority, confidentiality, safety, and commit-0 checks), divide scope into three parts:
+
+- **Committed requirements:** Hard outcomes, safety floors, and external commitments that must
+  hold. Do not weaken these without an authorised decision.
+- **Working hypotheses:** Reasonable, reversible assumptions used to unblock Stage 1 work.
+  Record each hypothesis with the test or observation that confirms or falsifies it.
+- **Delegated freedom:** Implementation details, library picks, and layout choices left to
+  the builder inside the committed requirements and boundaries.
+
+Default to **selective human participation**:
+
+- **Escalate only what needs a person:** Escalate material ambiguity that changes committed
+  outcomes, or missing authority. Also escalate irreversible external or financial actions, or
+  exhausted recovery after bounded retries.
+- **Never ask trivial questions for ceremony.** Resolve reversible details and routine
+  questions from the repository, records, and existing guidance. Log choices made under
+  delegated freedom so reviewers can inspect or reverse them cheaply.
 
 ## Resources and their sources
 

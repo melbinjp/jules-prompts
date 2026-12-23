@@ -20,16 +20,21 @@ an agent may skip are a request. A required check that blocks the merge is the s
   these (`../templates/enforcement-gates.md §Self-check`).
 - **Tiers, not exemptions.** Each repository is assigned a tier in one table; a lower tier is a
   recorded decision with its owner, not an omission (`quality.md §The floor and the means`).
+- **Deterministic checks run on commit 0.** Bootstrap every new repository with the starter
+  template or repository bootstrapper so quality gates run from the first commit. Start Stage 1
+  at `basic` or `standard` and upgrade to `full` for Stage 2
+  (`planning.md §Staged delivery: one thing working first`).
 
 ## Tiers
 
 | Tier | For | Required jobs |
 |---|---|---|
-| `full` | anything people use, earns, or holds data | secrets, lint, typecheck, tests with coverage floor, build, dependency audit, code scanning, dead-code and duplicate check, docs check |
-| `standard` | public tools and libraries not yet earning | full minus coverage floor and dead-code check |
-| `basic` | experiments, archives, personal scripts | secrets, lint |
+| `full` | Stage 2 production hardening; anything people use, earns, or holds data | secrets, lint, typecheck, tests with coverage floor, build, dependency audit, code scanning, dead-code and duplicate check, docs check |
+| `standard` | Stage 1 working slices, public tools and libraries not yet earning | full minus coverage floor and dead-code check |
+| `basic` | Stage 1 prototypes, experiments, archives, personal scripts | secrets, lint |
 
-A repository moves up a tier by an owner decision, never down without one.
+A repository moves up a tier when graduating to Stage 2 or by an owner decision, never down
+without an owner decision.
 
 ## Phase 1: build the enforcement repository
 

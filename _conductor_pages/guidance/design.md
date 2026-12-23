@@ -7,7 +7,7 @@ permalink: /conductor/guidance/design.html
 kind: guidance
 file: "guidance/design.md"
 source_url: /.well-known/agent-skills/conductor/guidance/design.md
-toc: [{"id": "what-design-covers", "title": "What design covers"}, {"id": "people-and-their-situation", "title": "People and their situation"}, {"id": "flows-states-and-words", "title": "Flows, states and words"}, {"id": "information-hierarchy-and-progressive-disclosure", "title": "Information hierarchy and progressive disclosure"}, {"id": "threads-to-the-architecture", "title": "Threads to the architecture"}, {"id": "every-operator", "title": "Every operator"}, {"id": "one-system-of-look-and-behaviour", "title": "One system of look and behaviour"}, {"id": "accessible-and-inclusive", "title": "Accessible and inclusive"}, {"id": "taste-and-evidence", "title": "Taste and evidence"}, {"id": "testing-with-people", "title": "Testing with people"}, {"id": "seeing-the-design", "title": "Seeing the design"}]
+toc: [{"id": "what-design-covers", "title": "What design covers"}, {"id": "standards-to-apply", "title": "Standards to apply"}, {"id": "people-and-their-situation", "title": "People and their situation"}, {"id": "flows-states-and-words", "title": "Flows, states and words"}, {"id": "information-hierarchy-and-progressive-disclosure", "title": "Information hierarchy and progressive disclosure"}, {"id": "threads-to-the-architecture", "title": "Threads to the architecture"}, {"id": "every-operator", "title": "Every operator"}, {"id": "one-system-of-look-and-behaviour", "title": "One system of look and behaviour"}, {"id": "accessible-and-inclusive", "title": "Accessible and inclusive"}, {"id": "taste-and-evidence", "title": "Taste and evidence"}, {"id": "testing-with-people", "title": "Testing with people"}, {"id": "seeing-the-design", "title": "Seeing the design"}]
 ---
 {% raw %}Load whenever the output has anything people or agents meet: screens, a command line, an API,
 notifications, a voice, a device's controls, lights and sounds, packaging, manuals, signage, a
@@ -34,6 +34,52 @@ are trying to do, or what happens when it goes wrong.
 Gate for a critical journey: a flow with every state and word designed, operable by a person and
 an agent with the same limits, threaded to the architecture with no empty cell, and tested with
 people, or labelled stand-ins, until its target holds.
+
+## Standards to apply {#standards-to-apply}
+
+Name the standard when making a conformity claim, with its edition; follow these rules either way,
+because a citation is not an instruction.
+
+- **Refresh live primary sources on every project (newer official editions supersede).** Before
+  you design, build, or review a user interface, fetch current live open standards and design
+  system docs (W3C WCAG, WAI-ARIA APG, W3C DTCG, Material Design 3, Core Web Vitals) when network
+  access and confidentiality allow (`confidentiality.md §Using the internet without revealing the
+  work`). For paywalled ISO baselines (`ISO 9241-210`, `ISO 9241-110`), verify current edition and
+  status metadata rather than attempting to fetch full paywalled text. Named versions below are
+  minimum reference baselines; whenever a newer official recommendation is published, follow the
+  newer live edition and record its URL, edition, and check date in the project record. Never rely
+  silently on stale rules copied from older builds. If offline or restricted
+  (`confidentiality.md §Working offline`), use a pinned local copy and mark live currency
+  `not verified`.
+- **Human-centred design and ergonomics (ISO 9241-210 and ISO 9241-110; NN/g 10 Usability
+  Heuristics).** Design around real tasks, visible system status, conformity with expectations,
+  error prevention, clear recovery, and recognition over recall.
+- **Accessibility and widget contracts (W3C WCAG AA minimum, `https://www.w3.org/TR/WCAG/` — `2.2`
+  baseline or newer current edition; W3C WAI-ARIA APG, `https://www.w3.org/WAI/ARIA/apg/`).**
+  Enforce native HTML semantics first ("No ARIA is better than Bad ARIA"). Match APG roles,
+  states, and keyboard contracts for custom widgets (dialogs, tabs, menus, comboboxes). Enforce
+  WCAG 2.2+ criteria that agents often miss: Focus Not Obscured (`2.4.11`), visible Focus
+  Appearance (`>= 2 CSS px` perimeter and `>= 3:1` contrast), Target Size (`2.5.8` `24x24 CSS px`
+  hard floor; `2.5.5` `44x44 CSS px` target on primary touch controls), single-pointer alternatives
+  to Dragging Movements (`2.5.7`), Redundant Entry (`3.3.7`), Consistent Help (`3.2.6`), and
+  Accessible Authentication (`3.3.8`, allowing paste and password managers).
+- **Design tokens and UI architecture (W3C DTCG Format Module, `https://www.designtokens.org/tr/`
+  — `v2025.10` baseline or newer stable edition; proven systems such as Material Design 3
+  `https://m3.material.io/`, GOV.UK Design System, or USWDS).** Store tokens in one
+  machine-checkable source using DTCG syntax (`$value`, `$type`, `$description`, `{alias}`
+  references) and map them across three tiers (reference -> semantic system roles -> component
+  tokens). Use tonal surface containers and paired foreground/background contrast roles across
+  light, dark, and high-contrast themes. Prefer proven accessible component and form patterns (such
+  as Material Design 3 for interactive apps, or GOV.UK/USWDS patterns for forms and error
+  summaries) over custom primitives (`decisions.md §Proven tools first`).
+- **Perceived performance and stability (Core Web Vitals, `https://web.dev/articles/vitals`).**
+  Acknowledge direct user actions visually within `100ms` (immediate feedback), and meet 75th-
+  percentile Core Web Vitals budgets on target hardware (`LCP <= 2.5s`, `INP <= 200ms`,
+  `CLS <= 0.1`) so slow paint, laggy input, and layout shifts do not cause user error.
+- **Automated checks are a floor, not proof.** Automated scanners (such as `axe-core`) and
+  rendered DOM/contrast scripts catch roughly 30% to 50% of accessibility defects. Pair them with
+  keyboard walkthroughs, rendered checks at `320px`, `768px`, and `1440px` in light and dark modes,
+  and testing with real or fresh-context participants (`§Testing with people`).
 
 ## People and their situation {#people-and-their-situation}
 
@@ -150,11 +196,13 @@ trusted. Designed together from the start, both cost little more than one.
 
 ## One system of look and behaviour {#one-system-of-look-and-behaviour}
 
-- **Tokens** for space, type, colour, radius, elevation and motion; **components** built from
-  them; **patterns** for common tasks (forms, lists, errors, confirmation, search). Light and dark
-  where the platform has both; motion that respects the reduced-motion setting.
-- **Every surface uses the tokens; a value written anywhere else is a defect.** Move every stray
-  value onto them (four greys and three blues across the stylesheets is the usual finding).
+- **Machine-checkable tokens (`W3C DTCG v2025.10` or equivalent single source)** for space, type,
+  colour, surface containers, radius, elevation, state layers and motion; **components** built from
+  them; **patterns** for common tasks (forms, inline errors, error summaries, lists, confirmation,
+  search). Light and dark where the platform has both; motion that respects `prefers-reduced-motion`.
+- **Every surface uses the semantic tokens; a raw colour or stray value written anywhere else is a
+  defect.** Enforce token-only styling in automated checks where supported (four greys and three
+  blues across stylesheets is the usual finding).
 - **For a device:** the controls, their positions and feel, and the meaning of each light and
   sound, one each, written down.
 - **For a command line or an API:** naming, flags, output and error shapes, and versioning, the
@@ -163,11 +211,13 @@ trusted. Designed together from the start, both cost little more than one.
 
 ## Accessible and inclusive {#accessible-and-inclusive}
 
-- **WCAG 2.2 AA at least for anything on a screen:** contrast computed from the actual colours, not
-  eyeballed (4.5:1 for text, 3:1 for large text and interface parts); every action reachable by
-  keyboard with a visible focus; everything labelled for assistive technology; targets of at least
-  44 by 44 CSS pixels; text that reflows at 200% zoom and at the smallest supported width with no
-  sideways scrolling.
+- **WCAG 2.2 AA at least for anything on a screen:** contrast computed from the actual rendered
+  colours, not eyeballed (`4.5:1` for normal text, `3:1` for large text and interface parts); every
+  action reachable by keyboard with a visible focus that sticky bars never obscure (`2.4.11`);
+  everything labelled with native semantics or WAI-ARIA APG roles; targets of at least `44x44` CSS
+  pixels (`24x24` hard AA minimum); text that reflows at `200%` zoom and `320` CSS pixels wide with
+  no sideways scrolling; single-pointer alternatives to dragging (`2.5.7`); password-manager and
+  paste friendly login (`3.3.8`).
 - **Other languages:** longer translated text, right-to-left scripts, local date, number and unit
   formats.
 - **For a device:** reach, grip, force, one-handed use, colour-blind-safe lights, and a sound or a

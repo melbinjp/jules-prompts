@@ -431,7 +431,7 @@ covers; sections refer to each other as `file §Heading`.
 | Setting or checking the bar a result must meet, including `§The floor and the means` | `guidance/quality.md` |
 | Any software in the output or in the work | `guidance/software.md` |
 | The same bar must hold across several projects or agents, standing rules are being skipped, or the owner repeats the same rules per project | `guidance/enforcement.md` |
-| Agents build several projects in parallel and their output must be trusted without watching each step, or the lair workstation is being installed | `guidance/workstation.md` |
+| Agents build several projects in parallel and their output must be trusted without watching each step, or a dedicated project workstation is being installed | `guidance/workstation.md` |
 | An agent claims done too early, loses context, skips steps, weakens tests, drifts, loops, invents files, gives up, reviews itself, or takes on too much | `guidance/agent-failures.md` |
 | Physical products, installations, devices, or actions on the world | `guidance/physical.md` |
 | Service or creative delivery | `guidance/service.md` |
