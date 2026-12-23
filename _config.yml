@@ -53,6 +53,7 @@ exclude:
   # from the generated pages and files, and the records are read in the repository.
   - conductor
   - docs
+  - workstation
   - .jekyll-cache
   - Gemfile
   - Gemfile.lock
