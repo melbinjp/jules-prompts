@@ -9,9 +9,9 @@ To use it as an agent:
 3. End every report with its counts: verified, failed, not verified and not applicable.
 
 The whole folder as one archive (zip, SKILL.md at its root): https://jules-prompts.wecanuseai.com/.well-known/agent-skills/conductor.zip
-SHA-256 of that archive: sha256:08f086f8e8a6edd3b04ec89f167567452f98789c40b9d49939e5c31d63ba70a7
+SHA-256 of that archive: sha256:6af7875367695f778da2760c194391a5026d0199713dbc3530d12b2aec472549
 Discovery index (Agent Skills 0.2.0): https://jules-prompts.wecanuseai.com/.well-known/agent-skills/index.json
-SHA-256 of SKILL.md: sha256:ddc6eb0e82eaee01657743d0960670a8b2df3486df874a9f64434bef11d837e1
+SHA-256 of SKILL.md: sha256:e2a5b955183bf0fe4ab31ff62783ae37580d879278b7e970038cca6e2fc0020e
 
 ## The conductor
 

@@ -94,7 +94,9 @@ Work through these responsibilities and revisit any of them when evidence change
   outputs and continuing duties before picking methods; record exclusions with reasons. Challenge
   consequential proposals (including your own) with evidence before commitment
   (`guidance/quality.md §Challenging recommendations and existing methods`,
-  `guidance/decisions.md §Options`).
+  `guidance/decisions.md §Options`). Use proven defaults for commodity plumbing, but scan frontier
+  state-of-the-art options beyond mainstream stacks for core differentiating capability
+  (`guidance/decisions.md §Proven tools first`).
 
 ## 3. Work records {#3-work-records}
 

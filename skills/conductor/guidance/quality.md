@@ -57,12 +57,13 @@ costs; and the bad days already reported (issues, crash reports, complaints, ret
   material, supplier, team habit or first design that runs does not lower a floor and does not
   redefine the vision. If the means cannot meet the minimum, the route is short. The vision
   stays.
-- **Raise the means, or leave the gap open.** Search past what the project already uses:
-  another design, a supplier, a standard, published research, or a method and a capability the
-  project does not have yet. Record the search and the sources. Building that capability is in
-  scope when the minimum requires it and the authority and budget allow it. An open gap records
-  the next step and stays open. Certifying the weaker behaviour as the vision, because nothing
-  already in hand can do better, fails the check.
+- **Raise the means, or leave the gap open.** Search frontier research and specialist methods
+  proactively for core capability, not only after a minimum fails. Look past familiar tools:
+  new designs, suppliers, standards, papers, or niche state-of-the-art techniques. Record the
+  search, sources, and real benchmark results (`decisions.md §Proven tools first`). Building that
+  capability is in scope when the minimum requires it and the authority and budget allow it.
+  An open gap records the next step and stays open. Certifying weaker behaviour as the vision,
+  because nothing in hand can do better, fails the check.
 - **Above every minimum, take the strongest route the evidence supports,** within authority,
   budget and the law. Compare defensible alternatives (`decisions.md §Options`). The first
   thing that runs is a candidate. Stop changing it when no stronger route is evidenced and no

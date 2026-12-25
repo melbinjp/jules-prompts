@@ -72,21 +72,38 @@ same failures appear whether the choice is a database, a board, a caterer or a m
 
 ## Proven tools first
 
-Adopt mature, actively maintained off-the-shelf libraries, frameworks, and services before
-building custom code. Solved primitives (authentication, storage, queues, parsing, UI kits,
-billing, and observability) already have tested implementations.
+Split tool selection into two tracks: commodity plumbing and frontier core capability.
+Different stakes require different search depths.
 
-- **Prototype fast with proven defaults.** Pick current, maintained tools with active releases
-  and a clear upgrade path. Verify licence compatibility, maintenance status, and known
-  vulnerabilities before adoption (`software.md §Dependencies`).
+### Commodity plumbing
+
+Adopt mature, actively maintained off-the-shelf tools for solved primitives.
+This covers authentication, TLS, storage drivers, queues, parsing, billing, observability, and
+standard UI accessibility.
+
+- **Use battle-tested defaults.** Pick current, maintained packages with active releases,
+  compatible licences, and a clear upgrade path (`software.md §Dependencies`).
 - **Build custom only after a verified failure.** Write custom code only when existing tools
-  fail a recorded requirement, hard limit, or measured budget. Record the failed requirement
-  and the tools checked in the ADR.
-- **Keep boundaries replaceable.** Wrap each external library or service behind a small
-  interface or adapter. Use it to swap tools or harden into production without a rewrite
-  (`§A way out and a reopening condition`).
-- **Do not treat popularity as proof.** Active maintenance, security record, licence fit,
-  and a small test on real inputs decide the choice (`§Evidence`).
+  fail a recorded requirement, hard limit, or measured budget. Record the failed check and
+  candidate tools in the ADR.
+- **Keep boundaries replaceable.** Wrap each external library or service behind a small adapter
+  to swap tools without a rewrite (`§A way out and a reopening condition`).
+- **Do not treat popularity as proof.** Active maintenance, security record, licence fit, and a
+  test on real inputs decide the choice (`§Evidence`).
+
+### Frontier core tech
+
+Never settle for mass-market defaults on the core capability that creates the project's edge.
+
+- **Scan beyond mainstream stacks.** Search recent papers, specialist repositories, low-level
+  runtimes, and niche `<1%` state-of-the-art techniques. Do not stop at the first popular
+  library or blog post.
+- **Benchmark head-to-head on real inputs.** Test the strongest frontier candidate against the
+  mainstream baseline using actual workloads and recorded criteria (`§Criteria before scores`).
+- **Isolate frontier bets behind a seam.** Put the chosen engine behind a thin replaceable
+  adapter with a clear exit condition (`§A way out and a reopening condition`).
+- **Reject hype by evidence, not unfamiliarity.** Discard unproven demos and unmaintained toys
+  when tests, maintenance, or licences fail. Adopt a niche tool when real measurements win.
 
 ## Criteria before scores
 

@@ -36,23 +36,24 @@ Read only the sections your current task needs:
 
 ## Proven tools first
 
-Use mature, maintained libraries, frameworks, and services to prototype fast instead of rebuilding
-solved primitives (`decisions.md §Proven tools first`).
+Match tool choice to the layer (`decisions.md §Proven tools first`). Use mature defaults for
+commodity plumbing. Scan frontier options for core differentiating engines.
 
-- **Start with proven defaults.** Prefer standard library features or actively maintained
-  packages with compatible licences, reproducible lockfiles, and current security fixes.
-- **Build custom only for a verified gap.** Write a custom replacement only when candidate
-  tools fail a recorded requirement, hard limit, or measured budget. Record what failed.
-- **Keep tool boundaries replaceable.** Put each chosen library or external service behind a
-  thin interface or adapter so the prototype hardens into production cleanly. Do not leak
-  vendor types through core logic.
+- **Use mature defaults for plumbing.** Prefer standard library features or maintained packages
+  for auth, storage, queues, parsing, billing, and standard UI. Build custom only when candidate
+  tools fail a recorded requirement or measured budget.
+- **Benchmark frontier options for core engines.** Scan recent papers, specialist repositories,
+  and niche `<1%` state-of-the-art tools beyond mainstream stacks. Benchmark the best candidate
+  head-to-head against the mainstream baseline on real inputs.
+- **Keep tool boundaries replaceable.** Put each chosen library, service, or frontier engine
+  behind a thin adapter with a clear exit condition. Do not leak vendor types through core logic.
 - **Check supply-chain basics even in prototypes.** Pin versions in the lockfile, check the
   licence, and scan for known vulnerabilities (`§Dependencies`,
   `§Security of agent-written code`).
 - **Refresh live primary documentation first.** Check current upstream docs, release notes, and
-  advisories for each chosen framework, library, or service (`§Standards to apply`). Run this check
-  before you design or build. Record the source URL and check date. If offline or restricted, use
-  a pinned local copy and mark live currency `not verified`.
+  advisories for each chosen tool before you design or build (`§Standards to apply`). Record the
+  source URL and check date. If offline or restricted, use a pinned local copy and mark live
+  currency `not verified`.
 
 ## Staged delivery: Stage 1 to Stage 3
 
